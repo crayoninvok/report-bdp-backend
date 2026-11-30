@@ -177,17 +177,90 @@ function parseGLExcel(buffer, fileName) {
     const transactions = [];
     let totalDebet = 0;
     let totalCredit = 0;
+    // Dynamic header resolution from Row 2 and Row 3
+    const row2 = data1[2] || [];
+    const row3 = data1[3] || [];
+    const maxCols = Math.max(row2.length, row3.length);
+    let dateCol = 0;
+    let regNoCol = 1;
+    let controlNoCol = 2;
+    let accountCol = 3;
+    let accountGroupCol = 4;
+    let currencyCol = 5;
+    let costCenterCol = 6;
+    let debetCol = 9;
+    let creditCol = 10;
+    let saldoCol = 11;
+    let projectAreaCol = -1;
+    let materialCodeCol = -1;
+    let specificationCol = -1;
+    let qtyCol = -1;
+    let supplierNameCol = -1;
+    let remarkCol = -1;
+    for (let c = 0; c < maxCols; c++) {
+        const text2 = String(row2[c] || "").replace(/\r?\n/g, " ").trim().toLowerCase();
+        const text3 = String(row3[c] || "").replace(/\r?\n/g, " ").trim().toLowerCase();
+        if (text2.includes("project area") || text3.includes("project area")) {
+            projectAreaCol = c;
+        }
+        else if (text2.includes("material code") || text3.includes("material code")) {
+            materialCodeCol = c;
+        }
+        else if (text2.includes("specification") || text3.includes("specification")) {
+            specificationCol = c;
+        }
+        else if (text2.includes("qty") || text3.includes("qty")) {
+            qtyCol = c;
+        }
+        else if (text2.includes("supplier") || text3.includes("supplier") || text2.includes("customer") || text3.includes("customer")) {
+            supplierNameCol = c;
+        }
+        else if (text2.includes("remark") || text3.includes("remark")) {
+            remarkCol = c;
+        }
+        else if (text2.includes("reg. no") || text2.includes("reg no") || text3.includes("reg. no") || text3.includes("reg no")) {
+            regNoCol = c;
+        }
+        else if (text2.includes("control no") || text3.includes("control no")) {
+            controlNoCol = c;
+        }
+        else if (text2.includes("no account") || text2.includes("account no") || text3.includes("no account")) {
+            accountCol = c;
+        }
+        else if (text2.includes("account group") || text3.includes("account group")) {
+            accountGroupCol = c;
+        }
+        else if (text2.includes("currency") || text3.includes("currency")) {
+            currencyCol = c;
+        }
+        else if (text2.includes("cost center") || text3.includes("cost center")) {
+            costCenterCol = c;
+        }
+    }
+    // Fallbacks if not detected by header text
+    if (projectAreaCol === -1)
+        projectAreaCol = 15;
+    if (materialCodeCol === -1)
+        materialCodeCol = 16;
+    if (specificationCol === -1)
+        specificationCol = 17;
+    if (qtyCol === -1)
+        qtyCol = 18;
+    if (supplierNameCol === -1)
+        supplierNameCol = 20;
+    if (remarkCol === -1)
+        remarkCol = 21;
     for (let i = 4; i < data1.length; i++) {
         const row = data1[i];
         if (!row || row.length === 0)
             continue;
-        const costCenter = String(row[6] || "").trim();
-        const remark = String(row[21] || "").trim();
+        const costCenter = String(row[costCenterCol] || "").trim();
+        const remark = remarkCol >= 0 ? String(row[remarkCol] || "").trim() : "";
         if (costCenter.toLowerCase() === "summary")
             continue;
         if (remark.toLowerCase() === "saldo awal")
             continue;
-        const rawNoAccount = String(row[3] || "").trim();
+        const rawNoAccount = String(row[accountCol] || "").trim();
         if (!rawNoAccount)
             continue;
         let accountCode = "";
@@ -200,25 +273,25 @@ function parseGLExcel(buffer, fileName) {
         else {
             accountCode = rawNoAccount.split(" ")[0].trim();
         }
-        const dateStr = formatDate(row[0]);
-        const regNo = row[1] ? String(row[1]).trim() : undefined;
-        const controlNo = row[2] ? String(row[2]).trim() : undefined;
-        const accountGroup = row[4] ? String(row[4]).trim() : undefined;
-        const currency = row[5] ? String(row[5]).trim() : "IDR";
-        const debet = Number(row[9] || 0);
-        const credit = Number(row[10] || 0);
-        const saldo = row[11] !== undefined && row[11] !== null ? Number(row[11]) : undefined;
-        const projectArea = row[15] ? String(row[15]).trim().toUpperCase() : undefined;
-        const materialCode = row[16] ? String(row[16]).trim() : undefined;
-        const specification = row[17] ? String(row[17]).trim() : undefined;
+        const dateStr = formatDate(row[dateCol]);
+        const regNo = regNoCol >= 0 && row[regNoCol] ? String(row[regNoCol]).trim() : undefined;
+        const controlNo = controlNoCol >= 0 && row[controlNoCol] ? String(row[controlNoCol]).trim() : undefined;
+        const accountGroup = accountGroupCol >= 0 && row[accountGroupCol] ? String(row[accountGroupCol]).trim() : undefined;
+        const currency = currencyCol >= 0 && row[currencyCol] ? String(row[currencyCol]).trim() : "IDR";
+        const debet = Number(row[debetCol] || 0);
+        const credit = Number(row[creditCol] || 0);
+        const saldo = saldoCol >= 0 && row[saldoCol] !== undefined && row[saldoCol] !== null ? Number(row[saldoCol]) : undefined;
+        const projectArea = projectAreaCol >= 0 && row[projectAreaCol] ? String(row[projectAreaCol]).trim().toUpperCase() : undefined;
+        const materialCode = materialCodeCol >= 0 && row[materialCodeCol] ? String(row[materialCodeCol]).trim() : undefined;
+        const specification = specificationCol >= 0 && row[specificationCol] ? String(row[specificationCol]).trim() : undefined;
         let qty = undefined;
-        if (row[18] !== undefined && row[18] !== null && String(row[18]).trim() !== "") {
-            const parsedQty = typeof row[18] === "number" ? row[18] : parseFloat(String(row[18]).replace(/,/g, ""));
+        if (qtyCol >= 0 && row[qtyCol] !== undefined && row[qtyCol] !== null && String(row[qtyCol]).trim() !== "") {
+            const parsedQty = typeof row[qtyCol] === "number" ? row[qtyCol] : parseFloat(String(row[qtyCol]).replace(/,/g, ""));
             if (!isNaN(parsedQty)) {
                 qty = parsedQty;
             }
         }
-        const supplierName = row[20] ? String(row[20]).trim() : undefined;
+        const supplierName = supplierNameCol >= 0 && row[supplierNameCol] ? String(row[supplierNameCol]).trim() : undefined;
         totalDebet += debet;
         totalCredit += credit;
         transactions.push({
