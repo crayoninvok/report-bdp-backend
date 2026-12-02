@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defineExtension = exports.NullsOrder = exports.QueryMode = exports.SortOrder = exports.TicketUsageHistoryScalarFieldEnum = exports.ManpowerTicketPlafonScalarFieldEnum = exports.SafetyObservationScalarFieldEnum = exports.WorkAreaInspectionScalarFieldEnum = exports.HazardReportScalarFieldEnum = exports.MasterManpowerScalarFieldEnum = exports.DailyBreakdownReportScalarFieldEnum = exports.DailyPaActivityScalarFieldEnum = exports.DailyPaUnitEntryScalarFieldEnum = exports.DailyPaReportScalarFieldEnum = exports.PlantSettingScalarFieldEnum = exports.PreventiveMaintenanceItemScalarFieldEnum = exports.PreventiveMaintenancePlanScalarFieldEnum = exports.PeriodicInspectionItemScalarFieldEnum = exports.PeriodicInspectionPlanScalarFieldEnum = exports.MasterUnitScalarFieldEnum = exports.GLTransactionScalarFieldEnum = exports.GLExpenseSummaryScalarFieldEnum = exports.GLPeriodScalarFieldEnum = exports.DailyProductionScalarFieldEnum = exports.RiverJournalScalarFieldEnum = exports.PLSummaryOpsItemScalarFieldEnum = exports.PLSummaryOpsScalarFieldEnum = exports.WeeklyReportItemScalarFieldEnum = exports.WeeklyReportScalarFieldEnum = exports.UsersScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
+exports.defineExtension = exports.NullsOrder = exports.QueryMode = exports.SortOrder = exports.PlantPicaActionScalarFieldEnum = exports.TicketUsageHistoryScalarFieldEnum = exports.ManpowerTicketPlafonScalarFieldEnum = exports.SafetyObservationScalarFieldEnum = exports.WorkAreaInspectionScalarFieldEnum = exports.HazardReportScalarFieldEnum = exports.MasterManpowerScalarFieldEnum = exports.DailyBreakdownReportScalarFieldEnum = exports.DailyPaActivityScalarFieldEnum = exports.DailyPaUnitEntryScalarFieldEnum = exports.DailyPaReportScalarFieldEnum = exports.PlantSettingScalarFieldEnum = exports.PreventiveMaintenanceItemScalarFieldEnum = exports.PreventiveMaintenancePlanScalarFieldEnum = exports.PeriodicInspectionItemScalarFieldEnum = exports.PeriodicInspectionPlanScalarFieldEnum = exports.MasterUnitScalarFieldEnum = exports.GLTransactionScalarFieldEnum = exports.GLExpenseSummaryScalarFieldEnum = exports.GLPeriodScalarFieldEnum = exports.DailyProductionScalarFieldEnum = exports.RiverJournalScalarFieldEnum = exports.PLSummaryOpsItemScalarFieldEnum = exports.PLSummaryOpsScalarFieldEnum = exports.WeeklyReportItemScalarFieldEnum = exports.WeeklyReportScalarFieldEnum = exports.UsersScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/client"));
 /**
  * Prisma Errors
@@ -128,7 +128,8 @@ exports.ModelName = {
     WorkAreaInspection: 'WorkAreaInspection',
     SafetyObservation: 'SafetyObservation',
     ManpowerTicketPlafon: 'ManpowerTicketPlafon',
-    TicketUsageHistory: 'TicketUsageHistory'
+    TicketUsageHistory: 'TicketUsageHistory',
+    PlantPicaAction: 'PlantPicaAction'
 };
 /**
  * Enums
@@ -650,6 +651,23 @@ exports.TicketUsageHistoryScalarFieldEnum = {
     departureDate: 'departureDate',
     returnDate: 'returnDate',
     ticketCost: 'ticketCost',
+    status: 'status',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.PlantPicaActionScalarFieldEnum = {
+    id: 'id',
+    jobSite: 'jobSite',
+    date: 'date',
+    componentGroup: 'componentGroup',
+    component: 'component',
+    problem: 'problem',
+    rootCauseAnalysis: 'rootCauseAnalysis',
+    immediateAction: 'immediateAction',
+    correctivePreventive: 'correctivePreventive',
+    responsiblePerson: 'responsiblePerson',
+    targetDate: 'targetDate',
     status: 'status',
     notes: 'notes',
     createdAt: 'createdAt',

@@ -422,7 +422,8 @@ export const ModelName = {
   WorkAreaInspection: 'WorkAreaInspection',
   SafetyObservation: 'SafetyObservation',
   ManpowerTicketPlafon: 'ManpowerTicketPlafon',
-  TicketUsageHistory: 'TicketUsageHistory'
+  TicketUsageHistory: 'TicketUsageHistory',
+  PlantPicaAction: 'PlantPicaAction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -438,7 +439,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "weeklyReport" | "weeklyReportItem" | "pLSummaryOps" | "pLSummaryOpsItem" | "riverJournal" | "dailyProduction" | "gLPeriod" | "gLExpenseSummary" | "gLTransaction" | "masterUnit" | "periodicInspectionPlan" | "periodicInspectionItem" | "preventiveMaintenancePlan" | "preventiveMaintenanceItem" | "plantSetting" | "dailyPaReport" | "dailyPaUnitEntry" | "dailyPaActivity" | "dailyBreakdownReport" | "masterManpower" | "hazardReport" | "workAreaInspection" | "safetyObservation" | "manpowerTicketPlafon" | "ticketUsageHistory"
+    modelProps: "users" | "weeklyReport" | "weeklyReportItem" | "pLSummaryOps" | "pLSummaryOpsItem" | "riverJournal" | "dailyProduction" | "gLPeriod" | "gLExpenseSummary" | "gLTransaction" | "masterUnit" | "periodicInspectionPlan" | "periodicInspectionItem" | "preventiveMaintenancePlan" | "preventiveMaintenanceItem" | "plantSetting" | "dailyPaReport" | "dailyPaUnitEntry" | "dailyPaActivity" | "dailyBreakdownReport" | "masterManpower" | "hazardReport" | "workAreaInspection" | "safetyObservation" | "manpowerTicketPlafon" | "ticketUsageHistory" | "plantPicaAction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2366,6 +2367,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PlantPicaAction: {
+      payload: Prisma.$PlantPicaActionPayload<ExtArgs>
+      fields: Prisma.PlantPicaActionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlantPicaActionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlantPicaActionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>
+        }
+        findFirst: {
+          args: Prisma.PlantPicaActionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlantPicaActionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>
+        }
+        findMany: {
+          args: Prisma.PlantPicaActionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>[]
+        }
+        create: {
+          args: Prisma.PlantPicaActionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>
+        }
+        createMany: {
+          args: Prisma.PlantPicaActionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PlantPicaActionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>[]
+        }
+        delete: {
+          args: Prisma.PlantPicaActionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>
+        }
+        update: {
+          args: Prisma.PlantPicaActionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlantPicaActionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlantPicaActionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PlantPicaActionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PlantPicaActionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlantPicaActionPayload>
+        }
+        aggregate: {
+          args: Prisma.PlantPicaActionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlantPicaAction>
+        }
+        groupBy: {
+          args: Prisma.PlantPicaActionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlantPicaActionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlantPicaActionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlantPicaActionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3025,6 +3100,27 @@ export const TicketUsageHistoryScalarFieldEnum = {
 export type TicketUsageHistoryScalarFieldEnum = (typeof TicketUsageHistoryScalarFieldEnum)[keyof typeof TicketUsageHistoryScalarFieldEnum]
 
 
+export const PlantPicaActionScalarFieldEnum = {
+  id: 'id',
+  jobSite: 'jobSite',
+  date: 'date',
+  componentGroup: 'componentGroup',
+  component: 'component',
+  problem: 'problem',
+  rootCauseAnalysis: 'rootCauseAnalysis',
+  immediateAction: 'immediateAction',
+  correctivePreventive: 'correctivePreventive',
+  responsiblePerson: 'responsiblePerson',
+  targetDate: 'targetDate',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlantPicaActionScalarFieldEnum = (typeof PlantPicaActionScalarFieldEnum)[keyof typeof PlantPicaActionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3322,6 +3418,7 @@ export type GlobalOmitConfig = {
   safetyObservation?: Prisma.SafetyObservationOmit
   manpowerTicketPlafon?: Prisma.ManpowerTicketPlafonOmit
   ticketUsageHistory?: Prisma.TicketUsageHistoryOmit
+  plantPicaAction?: Prisma.PlantPicaActionOmit
 }
 
 /* Types for Logging */

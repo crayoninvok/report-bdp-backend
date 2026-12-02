@@ -76,7 +76,8 @@ export const ModelName = {
   WorkAreaInspection: 'WorkAreaInspection',
   SafetyObservation: 'SafetyObservation',
   ManpowerTicketPlafon: 'ManpowerTicketPlafon',
-  TicketUsageHistory: 'TicketUsageHistory'
+  TicketUsageHistory: 'TicketUsageHistory',
+  PlantPicaAction: 'PlantPicaAction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -713,6 +714,27 @@ export const TicketUsageHistoryScalarFieldEnum = {
 } as const
 
 export type TicketUsageHistoryScalarFieldEnum = (typeof TicketUsageHistoryScalarFieldEnum)[keyof typeof TicketUsageHistoryScalarFieldEnum]
+
+
+export const PlantPicaActionScalarFieldEnum = {
+  id: 'id',
+  jobSite: 'jobSite',
+  date: 'date',
+  componentGroup: 'componentGroup',
+  component: 'component',
+  problem: 'problem',
+  rootCauseAnalysis: 'rootCauseAnalysis',
+  immediateAction: 'immediateAction',
+  correctivePreventive: 'correctivePreventive',
+  responsiblePerson: 'responsiblePerson',
+  targetDate: 'targetDate',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlantPicaActionScalarFieldEnum = (typeof PlantPicaActionScalarFieldEnum)[keyof typeof PlantPicaActionScalarFieldEnum]
 
 
 export const SortOrder = {

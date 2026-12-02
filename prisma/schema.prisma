@@ -688,4 +688,27 @@ model TicketUsageHistory {
   @@index([departureDate])
 }
 
+model PlantPicaAction {
+  id                   String   @id @default(uuid())
+  jobSite              JobSite  @default(MuaraPahu)
+  date                 String   // YYYY-MM-DD
+  componentGroup       String   // Engine, Hydraulic, Electrical, Transmission, Undercarriage, Steering, Brake, Travel Drive, Others
+  component            String   // Sub-component or specific unit/component label
+  problem              String   // Problem (Deskripsi Masalah)
+  rootCauseAnalysis    String?  // Root Cause Analysis (Analisa Akar Penyebab - misal. 5 Whys)
+  immediateAction      String?  // Immediate Action (Tindakan Perbaikan Segera)
+  correctivePreventive String?  // Corrective & Preventive Action (Tindakan Korektif & Pencegahan Jangka Panjang)
+  responsiblePerson    String?  // Responsible Person (PIC)
+  targetDate           String?  // YYYY-MM-DD
+  status               String   @default("Not Started") // Not Started, In Progress, Completed
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([jobSite])
+  @@index([date])
+  @@index([componentGroup])
+  @@index([status])
+}
+
 

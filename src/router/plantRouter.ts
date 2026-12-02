@@ -4,6 +4,7 @@ import { pmController } from "../controller/pmController";
 import { plantDashboardController } from "../controller/plantDashboardController";
 import { dailyPaController } from "../controller/dailyPaController";
 import { dailyBreakdownController } from "../controller/dailyBreakdownController";
+import { picaController } from "../controller/picaController";
 
 const plantRouter = Router();
 
@@ -64,5 +65,11 @@ plantRouter.get("/daily-breakdown", dailyBreakdownController.getDailyBreakdownLi
 plantRouter.post("/daily-breakdown", dailyBreakdownController.createDailyBreakdown);
 plantRouter.put("/daily-breakdown/:id", dailyBreakdownController.updateDailyBreakdown);
 plantRouter.delete("/daily-breakdown/:id", dailyBreakdownController.deleteDailyBreakdown);
+
+// 8. PICA (Problem Identification & Corrective Action)
+plantRouter.get("/pica", picaController.getPicaList);
+plantRouter.post("/pica", picaController.createPicaAction);
+plantRouter.put("/pica/:id", picaController.updatePicaAction);
+plantRouter.delete("/pica/:id", picaController.deletePicaAction);
 
 export default plantRouter;

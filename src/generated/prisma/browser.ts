@@ -147,3 +147,8 @@ export type ManpowerTicketPlafon = Prisma.ManpowerTicketPlafonModel
  * 
  */
 export type TicketUsageHistory = Prisma.TicketUsageHistoryModel
+/**
+ * Model PlantPicaAction
+ * 
+ */
+export type PlantPicaAction = Prisma.PlantPicaActionModel

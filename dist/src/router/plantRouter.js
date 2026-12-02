@@ -6,6 +6,7 @@ const pmController_1 = require("../controller/pmController");
 const plantDashboardController_1 = require("../controller/plantDashboardController");
 const dailyPaController_1 = require("../controller/dailyPaController");
 const dailyBreakdownController_1 = require("../controller/dailyBreakdownController");
+const picaController_1 = require("../controller/picaController");
 const plantRouter = (0, express_1.Router)();
 // 0. Dashboard Plant Analytics (GL Plant Cost + Preventive Maintenance PI/PS)
 plantRouter.get("/dashboard", plantDashboardController_1.plantDashboardController.getPlantDashboard);
@@ -57,4 +58,9 @@ plantRouter.get("/daily-breakdown", dailyBreakdownController_1.dailyBreakdownCon
 plantRouter.post("/daily-breakdown", dailyBreakdownController_1.dailyBreakdownController.createDailyBreakdown);
 plantRouter.put("/daily-breakdown/:id", dailyBreakdownController_1.dailyBreakdownController.updateDailyBreakdown);
 plantRouter.delete("/daily-breakdown/:id", dailyBreakdownController_1.dailyBreakdownController.deleteDailyBreakdown);
+// 8. PICA (Problem Identification & Corrective Action)
+plantRouter.get("/pica", picaController_1.picaController.getPicaList);
+plantRouter.post("/pica", picaController_1.picaController.createPicaAction);
+plantRouter.put("/pica/:id", picaController_1.picaController.updatePicaAction);
+plantRouter.delete("/pica/:id", picaController_1.picaController.deletePicaAction);
 exports.default = plantRouter;
