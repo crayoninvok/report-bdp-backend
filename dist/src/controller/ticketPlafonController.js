@@ -485,7 +485,7 @@ async function getTicketAnalytics(req, res) {
     try {
         const { site, startDate } = req.query;
         const fromDate = startDate ? new Date(String(startDate)) : new Date("2026-04-01T00:00:00.000Z");
-        const [manpowerList, tickets] = await Promise.all([
+        const [manpowerList, tickets, refundedRaw] = await Promise.all([
             prisma_1.prisma.masterManpower.findMany({
                 select: {
                     employeeId: true,
@@ -503,6 +503,15 @@ async function getTicketAnalytics(req, res) {
                     status: { in: ["Used", "Partial Refund"] },
                 },
                 orderBy: { departureDate: "asc" },
+            }),
+            prisma_1.prisma.ticketUsageHistory.findMany({
+                where: {
+                    departureDate: {
+                        gte: fromDate,
+                    },
+                    status: { in: ["Refunded", "Partial Refund"] },
+                },
+                orderBy: { departureDate: "desc" },
             }),
         ]);
         const mpMap = new Map();
@@ -614,6 +623,83 @@ async function getTicketAnalytics(req, res) {
         const topManpower = Object.values(empMap)
             .sort((a, b) => b.totalCost - a.totalCost)
             .slice(0, 10);
+        // Filter refunded tickets by site as well
+        const filteredRefunded = refundedRaw.filter((t) => {
+            if (!siteQuery || siteQuery === "all")
+                return true;
+            const mp = mpMap.get(t.employeeId);
+            const bn = (mp?.branchName || "").toLowerCase();
+            if (siteQuery.includes("senyiur"))
+                return bn.includes("senyiur");
+            if (siteQuery.includes("pahu") || siteQuery.includes("muara"))
+                return bn.includes("pahu");
+            if (siteQuery.includes("jakarta") || siteQuery.includes("ho") || siteQuery.includes("head")) {
+                return bn.includes("jakarta") || bn.includes("ho");
+            }
+            return true;
+        });
+        const parseIdNumber = (raw) => {
+            if (!raw)
+                return 0;
+            const normalized = raw.replace(/\./g, "").replace(",", ".");
+            const val = Number(normalized);
+            return isNaN(val) ? 0 : val;
+        };
+        let totalRefundAmount = 0;
+        let fullRefundCount = 0;
+        let partialRefundCount = 0;
+        const refundedTickets = filteredRefunded.map((t) => {
+            const mp = mpMap.get(t.employeeId);
+            const bn = (mp?.branchName || "").toLowerCase();
+            const siteNorm = bn.includes("senyiur")
+                ? "Senyiur"
+                : bn.includes("pahu")
+                    ? "Muara Pahu"
+                    : bn.includes("jakarta") || bn.includes("ho")
+                        ? "Head Office Jakarta"
+                        : mp?.branchName || "Other";
+            const notesText = t.notes || "";
+            const isFull = t.status === "Refunded";
+            if (isFull)
+                fullRefundCount++;
+            else
+                partialRefundCount++;
+            // Extract refund amount & CN info from notes if available
+            const refMatch = notesText.match(/\[REFUND (?:PENUH|SEBAGIAN):\s*Rp\s*([\d.,]+)/i);
+            const origMatch = notesText.match(/Biaya Awal:\s*Rp\s*([\d.,]+)/i);
+            const cnMatch = notesText.match(/CN:\s*([A-Z0-9]+)/i);
+            const tbMatch = notesText.match(/Transfer Back:\s*(\d{4}-\d{2}-\d{2})/i);
+            const netCost = isFull ? 0 : Number(t.ticketCost) || 0;
+            const refundedAmt = refMatch
+                ? parseIdNumber(refMatch[1])
+                : isFull
+                    ? Number(t.ticketCost) || 0
+                    : 0;
+            const originalCost = origMatch
+                ? parseIdNumber(origMatch[1])
+                : isFull
+                    ? Number(t.ticketCost) || 0
+                    : netCost + refundedAmt;
+            totalRefundAmount += refundedAmt;
+            return {
+                id: t.id,
+                employeeId: t.employeeId,
+                fullName: mp?.fullName || t.employeeId,
+                jobPosition: mp?.jobPosition || "-",
+                site: siteNorm,
+                ticketNumber: t.ticketNumber,
+                airline: t.airline,
+                destination: t.destination,
+                departureDate: t.departureDate,
+                status: t.status,
+                originalCost,
+                refundedAmount: refundedAmt,
+                netCost,
+                cnNo: cnMatch ? cnMatch[1] : null,
+                transferBackDate: tbMatch ? tbMatch[1] : null,
+                notes: t.notes,
+            };
+        });
         const summaryYtd = {
             periodLabel: "April 2026 - Sekarang (YTD)",
             totalTicketsYtd: filteredTickets.length,
@@ -621,6 +707,10 @@ async function getTicketAnalytics(req, res) {
             totalUniqueManpowerYtd: uniqueEmployeesYtd.size,
             averageCostPerTicket: filteredTickets.length > 0 ? Math.round(totalCostYtd / filteredTickets.length) : 0,
             averageTicketsPerManpower: uniqueEmployeesYtd.size > 0 ? Number((filteredTickets.length / uniqueEmployeesYtd.size).toFixed(1)) : 0,
+            totalRefundTickets: refundedTickets.length,
+            totalRefundAmount,
+            fullRefundCount,
+            partialRefundCount,
         };
         return res.status(200).json({
             success: true,
@@ -628,6 +718,7 @@ async function getTicketAnalytics(req, res) {
                 summaryYtd,
                 monthlyTrends,
                 topManpower,
+                refundedTickets,
             },
         });
     }
@@ -893,7 +984,7 @@ async function refundTicketUsageHistory(req, res) {
         else {
             newStatus = "Partial Refund";
             newCost = remainingCost; // Biaya yang tetap terpotong di plafon (misal cancellation fee)
-            refundLog = `[REFUND SEBAGIAN: Rp ${refAmountNum.toLocaleString("id-ID")} dikembalikan ke plafon (Biaya tetap terpakai: Rp ${remainingCost.toLocaleString("id-ID")}) pada ${dateStr}. Alasan: ${reasonStr}${additionalNotes}]`;
+            refundLog = `[REFUND SEBAGIAN: Rp ${refAmountNum.toLocaleString("id-ID")} dikembalikan ke plafon (Biaya Awal: Rp ${originalCost.toLocaleString("id-ID")}, Biaya tetap terpakai: Rp ${remainingCost.toLocaleString("id-ID")}) pada ${dateStr}. Alasan: ${reasonStr}${additionalNotes}]`;
         }
         const updatedNotes = existing.notes
             ? `${existing.notes} | ${refundLog}`
@@ -954,10 +1045,29 @@ async function cancelRefundTicketUsageHistory(req, res) {
                 message: "Data tiket tidak ditemukan.",
             });
         }
+        // Restore original ticketCost if it was a Partial Refund
+        let restoredCost = existing.ticketCost;
+        if (existing.status === "Partial Refund" && existing.notes) {
+            const parseIdNum = (raw) => {
+                const val = Number(raw.replace(/\./g, "").replace(",", "."));
+                return isNaN(val) ? 0 : val;
+            };
+            const origMatch = existing.notes.match(/Biaya Awal:\s*Rp\s*([\d.,]+)/i);
+            if (origMatch) {
+                restoredCost = parseIdNum(origMatch[1]);
+            }
+            else {
+                const refMatch = existing.notes.match(/\[REFUND SEBAGIAN:\s*Rp\s*([\d.,]+)/i);
+                if (refMatch) {
+                    restoredCost = (Number(existing.ticketCost) || 0) + parseIdNum(refMatch[1]);
+                }
+            }
+        }
         const updatedTicket = await prisma_1.prisma.ticketUsageHistory.update({
             where: { id },
             data: {
                 status: "Used",
+                ticketCost: restoredCost,
                 notes: existing.notes
                     ? `${existing.notes} | [STATUS REFUND DIBATALKAN KEMBALI KE USED]`
                     : `[STATUS REFUND DIBATALKAN KEMBALI KE USED]`,
