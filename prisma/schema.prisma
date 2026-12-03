@@ -532,6 +532,7 @@ model HazardReport {
   identifikasiBahaya  String?
   rincianBahaya       String?
   tindakanPerbaikan   String?
+  followUp            String?
   penanggungJawabArea String?
   dokumentasiSebelum  String?
   dokumentasiSesudah  String?

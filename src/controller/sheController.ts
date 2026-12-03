@@ -105,6 +105,7 @@ export const getHazards = async (req: Request, res: Response) => {
       identifikasiBahaya: r.identifikasiBahaya || r.title,
       rincianBahaya: r.rincianBahaya || r.description || "",
       tindakanPerbaikan: r.tindakanPerbaikan || r.correctiveAction || "",
+      followUp: r.followUp || undefined,
       penanggungJawabArea: r.penanggungJawabArea || r.picName || "PLANT",
       dokumentasiSebelum: r.dokumentasiSebelum || undefined,
       dokumentasiSesudah: r.dokumentasiSesudah || undefined,
@@ -554,6 +555,7 @@ export const createHazard = async (req: Request, res: Response) => {
         identifikasiBahaya: data.identifikasiBahaya || data.title || null,
         rincianBahaya: data.rincianBahaya || data.description || null,
         tindakanPerbaikan: data.tindakanPerbaikan || data.correctiveAction || null,
+        followUp: data.jenisPelaporan === "TTA" ? (data.followUp || null) : null,
         penanggungJawabArea: data.penanggungJawabArea || data.picDept || "PLANT",
         dokumentasiSebelum: data.dokumentasiSebelum || data.photoUrl || null,
         dokumentasiSesudah: data.dokumentasiSesudah || data.evidenceUrl || null,
@@ -578,6 +580,13 @@ export const updateHazard = async (req: Request, res: Response) => {
     if (data.status !== undefined) updates.status = data.status;
     if (data.tindakanPerbaikan !== undefined) updates.tindakanPerbaikan = data.tindakanPerbaikan;
     if (data.correctiveAction !== undefined) updates.correctiveAction = data.correctiveAction;
+    if (data.followUp !== undefined) updates.followUp = data.followUp || null;
+    if (data.jenisPelaporan !== undefined) {
+      updates.jenisPelaporan = data.jenisPelaporan;
+      if (data.jenisPelaporan !== "TTA") {
+        updates.followUp = null;
+      }
+    }
     if (data.dokumentasiSesudah !== undefined) updates.dokumentasiSesudah = data.dokumentasiSesudah;
     if (data.completionDate !== undefined) updates.completionDate = data.completionDate ? new Date(data.completionDate) : null;
     if (data.riskLevel !== undefined) updates.riskLevel = data.riskLevel;
