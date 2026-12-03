@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { prisma } from "../lib/prisma";
 import { JobSite } from "../generated/prisma/client";
+import { buildPsHistoryMap, resolveLastPsForBreakdown } from "../utils/psLookup";
 
 function calculateDurationHours(startTime?: string | null, finishTime?: string | null): number {
   if (!startTime || !finishTime) return 0;
@@ -92,6 +93,28 @@ export const dailyBreakdownController = {
         },
       });
 
+      // Lookup Last PS from PreventiveMaintenanceItem (inputan PS)
+      const uniqueUnitCodes = Array.from(new Set(list.map((i) => i.unitCode)));
+      const psItems = uniqueUnitCodes.length > 0
+        ? await prisma.preventiveMaintenanceItem.findMany({
+            where: { unitCode: { in: uniqueUnitCodes } },
+            select: {
+              unitCode: true,
+              date: true,
+              serviceType: true,
+              status: true,
+              currentHm: true,
+              currentKm: true,
+            },
+          })
+        : [];
+      const psMap = buildPsHistoryMap(psItems);
+
+      const enrichedList = list.map((item) => ({
+        ...item,
+        lastPs: resolveLastPsForBreakdown(psMap, item.unitCode, item.date, item.category),
+      }));
+
       // Compute summary
       let openCount = 0;
       let closeCount = 0;
@@ -104,7 +127,7 @@ export const dailyBreakdownController = {
         ICM: 0,
       };
 
-      for (const item of list) {
+      for (const item of enrichedList) {
         if (item.status === "Close") closeCount++;
         else openCount++;
 
@@ -117,7 +140,7 @@ export const dailyBreakdownController = {
 
       return res.json({
         success: true,
-        data: list,
+        data: enrichedList,
         summary: {
           total: list.length,
           open: openCount,

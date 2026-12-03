@@ -7,6 +7,7 @@ import {
   getWeekRange,
   INDO_MONTHS,
 } from "../lib/plantHelpers";
+import { buildPsHistoryMap, resolveLastPsForBreakdown } from "../utils/psLookup";
 
 type GlScope = "all_plant" | "rm_only" | "tyre_oli_grease";
 type PmPeriodMode = "week" | "mtd" | "30d" | "ytd" | "custom";
@@ -800,6 +801,7 @@ export const plantDashboardController = {
         openBreakdownsCount,
         categoryUnitCounts,
         allBreakdownReports,
+        allPsItems,
       ] = await Promise.all([
         prisma.periodicInspectionPlan.findMany({
           where: { date: pmDateWhere, ...siteWhere },
@@ -856,6 +858,7 @@ export const plantDashboardController = {
             id: true,
             unitCode: true,
             woNumber: true,
+            category: true,
             component: true,
             durationHours: true,
             date: true,
@@ -864,6 +867,17 @@ export const plantDashboardController = {
             jobSite: true,
           },
           orderBy: [{ date: "desc" }],
+        }),
+        prisma.preventiveMaintenanceItem.findMany({
+          where: site !== "ALL" ? { plan: { jobSite: site } } : {},
+          select: {
+            unitCode: true,
+            date: true,
+            serviceType: true,
+            status: true,
+            currentHm: true,
+            currentKm: true,
+          },
         }),
       ]);
 
@@ -1135,6 +1149,21 @@ export const plantDashboardController = {
       const pmTotalCount = psAggregated.summary.totalPlan > 0 ? psAggregated.summary.totalPlan : psAggregated.summary.totalScheduled;
       const pmCompliancePercent = psAggregated.summary.achievementPercent;
 
+      // Compute Redo PS from DailyBreakdownReport + Last PS (PreventiveMaintenanceItem)
+      const psHistoryMap = buildPsHistoryMap(allPsItems);
+      let redoPsCount = 0;
+      for (const bd of allBreakdownReports) {
+        const lastPs = resolveLastPsForBreakdown(psHistoryMap, bd.unitCode, bd.date, bd.category);
+        if (lastPs?.isRedoPs) {
+          redoPsCount++;
+        }
+      }
+      const totalCompletedPsAll = allPsItems.filter((p) => p.status === "Completed").length;
+      const redoPsDenominator = totalCompletedPsAll > 0 ? totalCompletedPsAll : allPsItems.filter((p) => p.status !== "Pending").length;
+      const redoPsPercent = redoPsDenominator > 0
+        ? Math.round((redoPsCount / redoPsDenominator) * 1000) / 10
+        : null;
+
       const fleetReliability = {
         pa: realPaData,
         ma: null, // Operating hours not tracked separately in DB -> show "-"
@@ -1157,7 +1186,9 @@ export const plantDashboardController = {
           targetHours: 4,
         },
         redoPs: {
-          openJobsCount: 0,
+          openJobsCount: redoPsCount,
+          totalCount: redoPsCount,
+          redoPercent: redoPsPercent,
           targetPercent: 10,
         },
         pmCompliance: {
