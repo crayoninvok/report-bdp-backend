@@ -494,6 +494,7 @@ model MasterManpower {
   kota                String?
   provinsi            String?
   rawJson             String?
+  minePermit          MinePermit?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
@@ -710,6 +711,25 @@ model PlantPicaAction {
   @@index([date])
   @@index([componentGroup])
   @@index([status])
+}
+
+model MinePermit {
+  id                   String         @id @default(uuid())
+  employeeId           String         @unique
+  manpower             MasterManpower @relation(fields: [employeeId], references: [employeeId], onDelete: Cascade)
+  tanggalTerakhirMcu   String?        // YYYY-MM-DD
+  jenisPermit          String?        // "Mine Permit" | "SIMPER" | "Mine Permit & SIMPER" | "Temporary Permit"
+  tanggalTerbitSks     String?        // YYYY-MM-DD
+  tanggalExpiredSks    String?        // YYYY-MM-DD
+  catatanSks           String?
+  tanggalExpiredPermit String?        // YYYY-MM-DD
+  updatedBy            String?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([jenisPermit])
+  @@index([tanggalExpiredPermit])
+  @@index([tanggalExpiredSks])
 }
 
 

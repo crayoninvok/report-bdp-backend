@@ -14,6 +14,7 @@ import {
   updateObservation,
   deleteObservation,
 } from "../controller/sheController";
+import { getMinePermits, upsertMinePermit } from "../controller/minePermitController";
 
 const router = Router();
 
@@ -35,5 +36,9 @@ router.get("/observations", getObservations);
 router.post("/observations", createObservation);
 router.put("/observations/:id", updateObservation);
 router.delete("/observations/:id", deleteObservation);
+
+// Mine Permits
+router.get("/mine-permits", getMinePermits);
+router.put("/mine-permits/:employeeId", upsertMinePermit);
 
 export default router;
