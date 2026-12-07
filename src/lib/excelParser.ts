@@ -611,7 +611,22 @@ export async function parseExcelReport(
 
       let weekNum = existingDb ? existingDb.weekNumber : 1;
       if (!existingDb) {
-        let proposedWeek = priorWeekNumber !== null && priorWeekNumber > 0 ? priorWeekNumber + 1 : 1;
+        let fallbackPrevMonthWeek = 0;
+        if (priorWeekNumber === null) {
+          const prevMonthReports = existingDbReports.filter((r) => {
+            const rMonth = new Date(r.endDate).getUTCMonth() + 1;
+            return r.year === p.year && rMonth < p.month;
+          });
+          if (prevMonthReports.length > 0) {
+            fallbackPrevMonthWeek = Math.max(...prevMonthReports.map((r) => r.weekNumber));
+          }
+        }
+        let proposedWeek =
+          priorWeekNumber !== null && priorWeekNumber > 0
+            ? priorWeekNumber + 1
+            : fallbackPrevMonthWeek > 0
+            ? fallbackPrevMonthWeek + 1
+            : 1;
         // Check if proposedWeek is already taken by an existing report in DB
         const weekConflict = existingDbReports.find((r) => r.weekNumber === proposedWeek);
         if (weekConflict) {
