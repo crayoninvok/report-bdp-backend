@@ -15,7 +15,7 @@ export const MONTH_MAP: { [key: string]: number } = {
   sep: 9, sept: 9, september: 9,
   okt: 10, oktober: 10,
   nov: 11, november: 11,
-  des: 12, desember: 12,
+  des: 12, desember: 12, dec: 12, december: 12,
 };
 
 export const MONTH_NAMES_ID = [
@@ -129,8 +129,8 @@ export function parsePeriodHeader(headerStr: string): {
   const trimmed = headerStr.trim();
   if (trimmed.toUpperCase().includes("YTD")) return null;
 
-  // Pattern: "01-08 Okt 2026", "1-15 Okt 2026", "01-30 April 2026", etc.
-  const match = trimmed.match(/^(\d{1,2})\s*-\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  // Pattern: "01-08 Okt 2026", "1-15 Okt 2026", "01-30 April 2026", "01-03 Des2026", etc.
+  const match = trimmed.match(/^(\d{1,2})\s*-\s*(\d{1,2})\s+([A-Za-z]+)\s*(\d{4})$/);
   if (!match) return null;
 
   const startDay = parseInt(match[1], 10);

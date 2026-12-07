@@ -8,12 +8,12 @@ import { JobSite } from '../generated/prisma/client';
 
 async function main() {
   console.log('========================================================');
-  console.log('STARTING UPDATE FOR FINANCIAL REPORT (W47) & GL DATA');
+  console.log('STARTING UPDATE FOR FINANCIAL REPORT (W48) & GL DATA');
   console.log('========================================================\n');
 
   const rootDir = path.resolve(__dirname, '../../..');
-  const lapKeuPath = path.join(rootDir, '11.26 - Lap Keu BDP 1 Update - YTD November 2026 Site (27112026).xlsx');
-  const glPath = path.join(rootDir, 'GL 1-26 November 2026.xlsx');
+  const lapKeuPath = path.join(rootDir, '12.26 - Lap Keu BDP 1 Update - YTD Desember 2026 (04122026) Site.xlsx');
+  const glPath = path.join(rootDir, 'GL Produksi Des 2026 (04122026).xls');
 
   // ==========================================
   // PART 1: UPDATE FINANCIAL REPORT (W47 & ALL)
@@ -33,9 +33,9 @@ async function main() {
   const siteYearMonths = new Set<string>();
 
   for (const rep of parseResult.reports) {
-    // If MuaraPahu W47 weekly budget is 0, set standard weekly budget (34,100 ton/day * 7 days = 238,700)
+    // If MuaraPahu W47/W48 weekly budget is 0, set standard weekly budget (34,100 ton/day * 7 days = 238,700)
     let weeklyBudget = rep.produksi.weeklyBudget;
-    if (rep.jobSite === 'MuaraPahu' && rep.weekNumber === 47 && weeklyBudget === 0) {
+    if (rep.jobSite === 'MuaraPahu' && (rep.weekNumber === 47 || rep.weekNumber === 48) && weeklyBudget === 0) {
       weeklyBudget = 238700;
     }
 
@@ -115,12 +115,13 @@ async function main() {
     let m = rep.month;
     if (!m && rep.periodName) {
       const lower = rep.periodName.toLowerCase();
-      if (lower.includes('nov')) m = 11;
+      if (lower.includes('des') || lower.includes('dec')) m = 12;
+      else if (lower.includes('nov')) m = 11;
       else if (lower.includes('okt') || lower.includes('oct')) m = 10;
       else if (lower.includes('sep')) m = 9;
       else if (lower.includes('ags') || lower.includes('aug')) m = 8;
     }
-    siteYearMonths.add(`${rep.jobSite}_${rep.year}_${m || 11}`);
+    siteYearMonths.add(`${rep.jobSite}_${rep.year}_${m || 12}`);
   }
 
   console.log(`Successfully upserted ${savedReports.length} weekly reports into WeeklyReport & WeeklyReportItem.`);
@@ -140,7 +141,7 @@ async function main() {
   // ==========================================
   // PART 2: UPDATE GL DATA
   // ==========================================
-  console.log('\n--- [2/2] Processing GL Data (GL 1-26 November 2026.xlsx) ---');
+  console.log('\n--- [2/2] Processing GL Data (GL Produksi Des 2026 (04122026).xls) ---');
   if (!fs.existsSync(glPath)) {
     throw new Error(`File GL tidak ditemukan di: ${glPath}`);
   }
@@ -243,12 +244,12 @@ async function main() {
   // VERIFICATION
   // ==========================================
   console.log('\n--- VERIFICATION ---');
-  const w47Reports = await prisma.weeklyReport.findMany({
-    where: { weekNumber: 47, year: 2026 },
+  const w48Reports = await prisma.weeklyReport.findMany({
+    where: { weekNumber: 48, year: 2026 },
     include: { _count: { select: { items: true } } },
   });
-  console.log('Week 47 Reports in DB:');
-  w47Reports.forEach((r) => {
+  console.log('Week 48 Reports in DB:');
+  w48Reports.forEach((r) => {
     console.log(`  Site: ${r.jobSite}, Week: W${r.weekNumber}, Period: "${r.periodName}", Realisasi: ${r.realisasiProduksi.toLocaleString('id-ID')} Ton, Budget: ${r.budgetProduksi.toLocaleString('id-ID')} Ton, Items: ${r._count.items}`);
   });
 
