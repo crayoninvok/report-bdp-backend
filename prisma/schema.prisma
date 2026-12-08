@@ -497,6 +497,7 @@ model MasterManpower {
   provinsi            String?
   rawJson             String?
   minePermit          MinePermit?
+  rosterSchedule      RosterSchedule?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
@@ -732,6 +733,28 @@ model MinePermit {
   @@index([jenisPermit])
   @@index([tanggalExpiredPermit])
   @@index([tanggalExpiredSks])
+}
+
+model RosterSchedule {
+  id             String         @id @default(uuid())
+  employeeId     String         @unique
+  manpower       MasterManpower @relation(fields: [employeeId], references: [employeeId], onDelete: Cascade)
+  rosterPattern  String         @default("6:2") // "6:2", "8:2", "10:2", "5:2", "Non-Roster"
+  workDays       Int            @default(42)
+  offDays        Int            @default(14)
+  currentPhase   String         @default("ON_SITE") // "ON_SITE", "ON_LEAVE", "STAND_BY"
+  cycleStartDate String?        // YYYY-MM-DD (Mulai kerja di site / mulai siklus)
+  nextLeaveDate  String?        // YYYY-MM-DD (Jadwal cuti berikutnya)
+  nextOnSiteDate String?        // YYYY-MM-DD (Jadwal kembali ke site)
+  shiftGroup     String?        @default("Shift 1") // "Shift 1", "Shift 2", "Non-Shift"
+  notes          String?
+  updatedBy      String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([currentPhase])
+  @@index([nextLeaveDate])
+  @@index([nextOnSiteDate])
 }
 
 
