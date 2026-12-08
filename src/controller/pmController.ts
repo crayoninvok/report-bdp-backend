@@ -493,6 +493,8 @@ export const pmController = {
         nextDueKm,
         nextDueHm,
         notes,
+        documentJsaUrl,
+        documentPsUrl,
       } = req.body;
 
       if (!date || !unitCode) {
@@ -588,6 +590,8 @@ export const pmController = {
           nextDueKm: resolvedNextKm ?? undefined,
           nextDueHm: resolvedNextHm ?? undefined,
           notes: notes !== undefined ? notes || null : undefined,
+          ...(documentJsaUrl !== undefined ? { documentJsaUrl: documentJsaUrl || null } : {}),
+          ...(documentPsUrl !== undefined ? { documentPsUrl: documentPsUrl || null } : {}),
           ...(resolvedBuntut !== undefined ? { buntutSummary: resolvedBuntut } : {}),
         },
         create: {
@@ -612,6 +616,8 @@ export const pmController = {
           nextDueKm: resolvedNextKm,
           nextDueHm: resolvedNextHm,
           notes: notes || null,
+          documentJsaUrl: documentJsaUrl || null,
+          documentPsUrl: documentPsUrl || null,
           buntutSummary: resolvedBuntut ?? null,
         },
         include: { unit: true },
@@ -770,6 +776,8 @@ export const pmController = {
         nextDueKm,
         nextDueHm,
         notes,
+        documentJsaUrl,
+        documentPsUrl,
       } = req.body;
 
       const existing = await prisma.preventiveMaintenanceItem.findUnique({
@@ -860,6 +868,8 @@ export const pmController = {
           nextDueKm: resolvedNextKm,
           nextDueHm: resolvedNextHm,
           notes: notes !== undefined ? notes || null : undefined,
+          ...(documentJsaUrl !== undefined ? { documentJsaUrl: documentJsaUrl || null } : {}),
+          ...(documentPsUrl !== undefined ? { documentPsUrl: documentPsUrl || null } : {}),
         },
         include: { unit: true },
       });

@@ -326,6 +326,8 @@ model PreventiveMaintenanceItem {
   nextDueKm      Float?                    // Target KM servis berikutnya
   nextDueHm      Float?                    // Target HM servis berikutnya
   notes          String?
+  documentJsaUrl String?                   // Foto/Dokumen JSA (Cloudinary URL)
+  documentPsUrl  String?                   // Foto/Dokumen Activity Service PS (Cloudinary URL)
   buntutSummary  String?                   // e.g. "ST801, DL601, ST901"
   createdAt      DateTime                  @default(now())
   updatedAt      DateTime                  @updatedAt
