@@ -206,3 +206,57 @@ export const deleteRoomPica = async (req: Request, res: Response) => {
     res.status(500).json({ success: false, error: err.message || "Failed to delete PICA room" });
   }
 };
+
+// ======================= BUILDINGS (PER JOBSITE) =======================
+
+export const getBuildings = async (req: Request, res: Response) => {
+  try {
+    const { site } = req.query;
+    const where: any = {};
+    const normSite = normalizeSite(site as string | undefined);
+    if (normSite) where.jobSite = normSite;
+
+    const buildings = await (prisma as any).occupiedBuilding.findMany({
+      where,
+      orderBy: [{ namaBangunan: "asc" }],
+    });
+    res.json({ success: true, data: buildings });
+  } catch (err: any) {
+    console.error("getBuildings error:", err);
+    res.status(500).json({ success: false, error: err.message || "Failed to fetch buildings" });
+  }
+};
+
+export const upsertBuilding = async (req: Request, res: Response) => {
+  try {
+    const d = req.body || {};
+    const jobSite = d.jobSite === "Senyiur" ? "Senyiur" : "MuaraPahu";
+    const namaBangunan = String(d.namaBangunan || "").trim();
+    if (!namaBangunan) {
+      res.status(400).json({ success: false, error: "Nama bangunan wajib diisi" });
+      return;
+    }
+    const kapasitas = Math.max(0, Number(d.kapasitas) || 0);
+
+    const saved = await (prisma as any).occupiedBuilding.upsert({
+      where: { jobSite_namaBangunan: { jobSite, namaBangunan } },
+      create: { jobSite, namaBangunan, kapasitas },
+      update: { kapasitas },
+    });
+    res.json({ success: true, data: saved });
+  } catch (err: any) {
+    console.error("upsertBuilding error:", err);
+    res.status(500).json({ success: false, error: err.message || "Failed to save building" });
+  }
+};
+
+export const deleteBuilding = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    await (prisma as any).occupiedBuilding.delete({ where: { id: String(id) } });
+    res.json({ success: true, message: "Building deleted" });
+  } catch (err: any) {
+    console.error("deleteBuilding error:", err);
+    res.status(500).json({ success: false, error: err.message || "Failed to delete building" });
+  }
+};

@@ -838,4 +838,16 @@ model OccupiedRoomPica {
   @@index([status])
 }
 
+model OccupiedBuilding {
+  id           String   @id @default(uuid())
+  jobSite      String   // "MuaraPahu" | "Senyiur"
+  namaBangunan String
+  kapasitas    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([jobSite, namaBangunan])
+  @@index([jobSite])
+}
+
 
