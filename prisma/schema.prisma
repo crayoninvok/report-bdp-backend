@@ -776,6 +776,8 @@ model IncidentReport {
   namaPelapor          String
   nrpPelapor           String?
   akarMasalah          String?
+  penyebabLangsung     String?
+  penyebabTidakLangsung String?
   tindakanSegera       String?
   tindakanPerbaikan    String?
   picPerbaikan         String?
@@ -785,6 +787,8 @@ model IncidentReport {
   dokumentasi          String?
   dokumentasiPerbaikan String?
   kerugianEstimasi     String?
+  totalCost            Float    @default(0)
+  hariKerjaHilang      Int      @default(0)
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 

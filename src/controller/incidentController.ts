@@ -84,6 +84,8 @@ export const createIncident = async (req: Request, res: Response) => {
         namaPelapor: data.namaPelapor || "Karyawan",
         nrpPelapor: data.nrpPelapor || null,
         akarMasalah: data.akarMasalah || null,
+        penyebabLangsung: data.penyebabLangsung || null,
+        penyebabTidakLangsung: data.penyebabTidakLangsung || null,
         tindakanSegera: data.tindakanSegera || null,
         tindakanPerbaikan: data.tindakanPerbaikan || null,
         picPerbaikan: data.picPerbaikan || null,
@@ -93,6 +95,8 @@ export const createIncident = async (req: Request, res: Response) => {
         dokumentasi: data.dokumentasi || null,
         dokumentasiPerbaikan: data.dokumentasiPerbaikan || null,
         kerugianEstimasi: data.kerugianEstimasi || null,
+        totalCost: Number(data.totalCost) || 0,
+        hariKerjaHilang: Number(data.hariKerjaHilang) || 0,
       },
     });
 
@@ -126,6 +130,8 @@ export const updateIncident = async (req: Request, res: Response) => {
       "namaPelapor",
       "nrpPelapor",
       "akarMasalah",
+      "penyebabLangsung",
+      "penyebabTidakLangsung",
       "tindakanSegera",
       "tindakanPerbaikan",
       "picPerbaikan",
@@ -135,11 +141,17 @@ export const updateIncident = async (req: Request, res: Response) => {
       "dokumentasi",
       "dokumentasiPerbaikan",
       "kerugianEstimasi",
+      "totalCost",
+      "hariKerjaHilang",
     ];
 
     for (const f of fields) {
       if (data[f] !== undefined) {
-        updatePayload[f] = data[f] === "" ? null : data[f];
+        if (f === "totalCost" || f === "hariKerjaHilang") {
+          updatePayload[f] = Number(data[f]) || 0;
+        } else {
+          updatePayload[f] = data[f] === "" ? null : data[f];
+        }
       }
     }
 
