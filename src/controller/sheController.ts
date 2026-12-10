@@ -22,7 +22,7 @@ const MONTH_NAMES: Record<number, string> = {
  * by scanning existing numbers with the given prefix rather than using row count,
  * preventing P2002 unique-constraint collisions after record deletions.
  */
-async function generateNextSeqNumber(
+export async function generateNextSeqNumber(
   model: any,
   field: string,
   prefix: string

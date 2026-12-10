@@ -15,6 +15,12 @@ import {
   deleteObservation,
 } from "../controller/sheController";
 import { getMinePermits, upsertMinePermit } from "../controller/minePermitController";
+import {
+  getIncidents,
+  createIncident,
+  updateIncident,
+  deleteIncident,
+} from "../controller/incidentController";
 
 const router = Router();
 
@@ -40,5 +46,11 @@ router.delete("/observations/:id", deleteObservation);
 // Mine Permits
 router.get("/mine-permits", getMinePermits);
 router.put("/mine-permits/:employeeId", upsertMinePermit);
+
+// Incident Reports
+router.get("/incidents", getIncidents);
+router.post("/incidents", createIncident);
+router.put("/incidents/:id", updateIncident);
+router.delete("/incidents/:id", deleteIncident);
 
 export default router;

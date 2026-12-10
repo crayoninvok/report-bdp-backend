@@ -757,4 +757,41 @@ model RosterSchedule {
   @@index([nextOnSiteDate])
 }
 
+model IncidentReport {
+  id                   String   @id @default(uuid())
+  incidentNumber       String   @unique
+  jobSite              String   // "MuaraPahu" | "Senyiur"
+  tanggalKejadian      String   // YYYY-MM-DD
+  waktuKejadian        String?  // HH:mm
+  shift                String?  // "Shift 1" | "Shift 2"
+  lokasiKejadian       String
+  detailLokasi         String?
+  kategoriInsiden      String   // "Near Miss" | "First Aid (FAC)" | "Medical Treatment (MTC)" | "Restricted Work (RWC)" | "Lost Time Injury (LTI)" | "Property Damage" | "Environmental" | "Fatality"
+  tingkatKeparahan     String   @default("Ringan") // "Ringan" | "Sedang" | "Berat" | "Kritis"
+  judulInsiden         String
+  kronologiKejadian    String
+  korbanTerlibat       String?
+  unitTerlibat         String?
+  departemenTerkait    String?
+  namaPelapor          String
+  nrpPelapor           String?
+  akarMasalah          String?
+  tindakanSegera       String?
+  tindakanPerbaikan    String?
+  picPerbaikan         String?
+  targetSelesai        String?  // YYYY-MM-DD
+  tanggalSelesai       String?  // YYYY-MM-DD
+  status               String   @default("OPEN") // "OPEN" | "INVESTIGASI" | "CLOSE"
+  dokumentasi          String?
+  dokumentasiPerbaikan String?
+  kerugianEstimasi     String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([jobSite])
+  @@index([tanggalKejadian])
+  @@index([kategoriInsiden])
+  @@index([status])
+}
+
 
