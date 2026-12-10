@@ -36,7 +36,8 @@ app.use(
   })
 );
 
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // Normalize URL path when Vercel rewrites to /api
 app.use((req, res, next) => {
