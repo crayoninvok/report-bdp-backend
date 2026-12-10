@@ -3,6 +3,31 @@ import { prisma } from "../lib/prisma";
 
 const MS_PER_DAY = 86_400_000;
 
+/**
+ * Roster Controlling hanya mencakup karyawan site.
+ * - Karyawan dengan organisasi BoD (Board of Directors) tidak dijadwalkan roster.
+ * - Karyawan yang ditempatkan di Head Office (HO) Jakarta juga dikecualikan.
+ * Keduanya dikeluarkan dari data, summary KPI, maupun opsi filter departemen.
+ */
+const BOD_DEPARTMENT_PATTERN = /^(b\.?\s*o\.?\s*d\.?|board\s+of\s+directors?)$/i;
+const HEAD_OFFICE_BRANCH_PATTERN = /^(ho|h\.?o\.?|head\s*office)(\s*jakarta)?$/i;
+
+function isBodDepartment(organization?: string | null): boolean {
+  const value = (organization || "").trim();
+  if (!value) return false;
+  return BOD_DEPARTMENT_PATTERN.test(value);
+}
+
+function isHeadOfficeBranch(branchName?: string | null): boolean {
+  const value = (branchName || "").trim();
+  if (!value) return false;
+  return HEAD_OFFICE_BRANCH_PATTERN.test(value);
+}
+
+function isExcludedFromRooster(mp: { organization?: string | null; branchName?: string | null }): boolean {
+  return isBodDepartment(mp.organization) || isHeadOfficeBranch(mp.branchName);
+}
+
 export const ROSTER_PATTERN_DEFAULTS: Record<string, { workDays: number; offDays: number }> = {
   "6:2": { workDays: 42, offDays: 14 },
   "8:2": { workDays: 56, offDays: 14 },
@@ -104,7 +129,10 @@ export const getRoosterList = async (req: Request, res: Response) => {
     const deptSet = new Set<string>();
     const posSet = new Set<string>();
 
-    const allFormatted = manpowerList.map((mp) => {
+    // BoD & HO Jakarta tidak termasuk cakupan Roster Controlling
+    const scopedManpower = manpowerList.filter((mp) => !isExcludedFromRooster(mp));
+
+    const allFormatted = scopedManpower.map((mp) => {
       const dept = (mp.organization || "").trim() || "-";
       const pos = (mp.jobPosition || "").trim() || "-";
       if (dept !== "-") deptSet.add(dept);

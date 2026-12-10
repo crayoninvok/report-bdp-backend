@@ -381,7 +381,7 @@ exports.pmController = {
     // -------------------------------------------------------------
     addPmItem: async (req, res) => {
         try {
-            const { date, unitCode, serviceType = "PS1 (12.000 KM)", shift = "Shift 1", status = "Scheduled", category = "Scheduled PS", planStartTime, planLeadTime, planHmServis, actualStartTime, actualLeadTime, actualHmServis, supervisorName, mechanicNames, mechanicName, inspectorName, buntutSummary: rawBuntutSummary, includedTrailers, currentKm, currentHm, nextDueKm, nextDueHm, notes, } = req.body;
+            const { date, unitCode, serviceType = "PS1 (12.000 KM)", shift = "Shift 1", status = "Scheduled", category = "Scheduled PS", planStartTime, planLeadTime, planHmServis, actualStartTime, actualLeadTime, actualHmServis, supervisorName, mechanicNames, mechanicName, inspectorName, buntutSummary: rawBuntutSummary, includedTrailers, currentKm, currentHm, nextDueKm, nextDueHm, notes, documentJsaUrl, documentPsUrl, } = req.body;
             if (!date || !unitCode) {
                 return res.status(400).json({
                     success: false,
@@ -455,6 +455,8 @@ exports.pmController = {
                     nextDueKm: resolvedNextKm ?? undefined,
                     nextDueHm: resolvedNextHm ?? undefined,
                     notes: notes !== undefined ? notes || null : undefined,
+                    ...(documentJsaUrl !== undefined ? { documentJsaUrl: documentJsaUrl || null } : {}),
+                    ...(documentPsUrl !== undefined ? { documentPsUrl: documentPsUrl || null } : {}),
                     ...(resolvedBuntut !== undefined ? { buntutSummary: resolvedBuntut } : {}),
                 },
                 create: {
@@ -479,6 +481,8 @@ exports.pmController = {
                     nextDueKm: resolvedNextKm,
                     nextDueHm: resolvedNextHm,
                     notes: notes || null,
+                    documentJsaUrl: documentJsaUrl || null,
+                    documentPsUrl: documentPsUrl || null,
                     buntutSummary: resolvedBuntut ?? null,
                 },
                 include: { unit: true },
@@ -590,7 +594,7 @@ exports.pmController = {
     updatePmItem: async (req, res) => {
         try {
             const id = String(req.params.id);
-            const { serviceType, shift, status, category, planStartTime, planLeadTime, planHmServis, actualStartTime, actualLeadTime, actualHmServis, supervisorName, mechanicNames, mechanicName, inspectorName, buntutSummary: rawBuntutSummary, includedTrailers, currentKm, currentHm, nextDueKm, nextDueHm, notes, } = req.body;
+            const { serviceType, shift, status, category, planStartTime, planLeadTime, planHmServis, actualStartTime, actualLeadTime, actualHmServis, supervisorName, mechanicNames, mechanicName, inspectorName, buntutSummary: rawBuntutSummary, includedTrailers, currentKm, currentHm, nextDueKm, nextDueHm, notes, documentJsaUrl, documentPsUrl, } = req.body;
             const existing = await prisma_1.prisma.preventiveMaintenanceItem.findUnique({
                 where: { id },
                 include: { unit: true },
@@ -666,6 +670,8 @@ exports.pmController = {
                     nextDueKm: resolvedNextKm,
                     nextDueHm: resolvedNextHm,
                     notes: notes !== undefined ? notes || null : undefined,
+                    ...(documentJsaUrl !== undefined ? { documentJsaUrl: documentJsaUrl || null } : {}),
+                    ...(documentPsUrl !== undefined ? { documentPsUrl: documentPsUrl || null } : {}),
                 },
                 include: { unit: true },
             });

@@ -423,7 +423,9 @@ export const ModelName = {
   SafetyObservation: 'SafetyObservation',
   ManpowerTicketPlafon: 'ManpowerTicketPlafon',
   TicketUsageHistory: 'TicketUsageHistory',
-  PlantPicaAction: 'PlantPicaAction'
+  PlantPicaAction: 'PlantPicaAction',
+  MinePermit: 'MinePermit',
+  RosterSchedule: 'RosterSchedule'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -439,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "weeklyReport" | "weeklyReportItem" | "pLSummaryOps" | "pLSummaryOpsItem" | "riverJournal" | "dailyProduction" | "gLPeriod" | "gLExpenseSummary" | "gLTransaction" | "masterUnit" | "periodicInspectionPlan" | "periodicInspectionItem" | "preventiveMaintenancePlan" | "preventiveMaintenanceItem" | "plantSetting" | "dailyPaReport" | "dailyPaUnitEntry" | "dailyPaActivity" | "dailyBreakdownReport" | "masterManpower" | "hazardReport" | "workAreaInspection" | "safetyObservation" | "manpowerTicketPlafon" | "ticketUsageHistory" | "plantPicaAction"
+    modelProps: "users" | "weeklyReport" | "weeklyReportItem" | "pLSummaryOps" | "pLSummaryOpsItem" | "riverJournal" | "dailyProduction" | "gLPeriod" | "gLExpenseSummary" | "gLTransaction" | "masterUnit" | "periodicInspectionPlan" | "periodicInspectionItem" | "preventiveMaintenancePlan" | "preventiveMaintenanceItem" | "plantSetting" | "dailyPaReport" | "dailyPaUnitEntry" | "dailyPaActivity" | "dailyBreakdownReport" | "masterManpower" | "hazardReport" | "workAreaInspection" | "safetyObservation" | "manpowerTicketPlafon" | "ticketUsageHistory" | "plantPicaAction" | "minePermit" | "rosterSchedule"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2441,6 +2443,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MinePermit: {
+      payload: Prisma.$MinePermitPayload<ExtArgs>
+      fields: Prisma.MinePermitFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MinePermitFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MinePermitFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>
+        }
+        findFirst: {
+          args: Prisma.MinePermitFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MinePermitFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>
+        }
+        findMany: {
+          args: Prisma.MinePermitFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>[]
+        }
+        create: {
+          args: Prisma.MinePermitCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>
+        }
+        createMany: {
+          args: Prisma.MinePermitCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MinePermitCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>[]
+        }
+        delete: {
+          args: Prisma.MinePermitDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>
+        }
+        update: {
+          args: Prisma.MinePermitUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>
+        }
+        deleteMany: {
+          args: Prisma.MinePermitDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MinePermitUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MinePermitUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>[]
+        }
+        upsert: {
+          args: Prisma.MinePermitUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MinePermitPayload>
+        }
+        aggregate: {
+          args: Prisma.MinePermitAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMinePermit>
+        }
+        groupBy: {
+          args: Prisma.MinePermitGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MinePermitGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MinePermitCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MinePermitCountAggregateOutputType> | number
+        }
+      }
+    }
+    RosterSchedule: {
+      payload: Prisma.$RosterSchedulePayload<ExtArgs>
+      fields: Prisma.RosterScheduleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RosterScheduleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RosterScheduleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>
+        }
+        findFirst: {
+          args: Prisma.RosterScheduleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RosterScheduleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>
+        }
+        findMany: {
+          args: Prisma.RosterScheduleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>[]
+        }
+        create: {
+          args: Prisma.RosterScheduleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>
+        }
+        createMany: {
+          args: Prisma.RosterScheduleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RosterScheduleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>[]
+        }
+        delete: {
+          args: Prisma.RosterScheduleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>
+        }
+        update: {
+          args: Prisma.RosterScheduleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>
+        }
+        deleteMany: {
+          args: Prisma.RosterScheduleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RosterScheduleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RosterScheduleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>[]
+        }
+        upsert: {
+          args: Prisma.RosterScheduleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RosterSchedulePayload>
+        }
+        aggregate: {
+          args: Prisma.RosterScheduleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRosterSchedule>
+        }
+        groupBy: {
+          args: Prisma.RosterScheduleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RosterScheduleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RosterScheduleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RosterScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2767,6 +2917,8 @@ export const PreventiveMaintenanceItemScalarFieldEnum = {
   nextDueKm: 'nextDueKm',
   nextDueHm: 'nextDueHm',
   notes: 'notes',
+  documentJsaUrl: 'documentJsaUrl',
+  documentPsUrl: 'documentPsUrl',
   buntutSummary: 'buntutSummary',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2962,6 +3114,7 @@ export const HazardReportScalarFieldEnum = {
   identifikasiBahaya: 'identifikasiBahaya',
   rincianBahaya: 'rincianBahaya',
   tindakanPerbaikan: 'tindakanPerbaikan',
+  followUp: 'followUp',
   penanggungJawabArea: 'penanggungJawabArea',
   dokumentasiSebelum: 'dokumentasiSebelum',
   dokumentasiSesudah: 'dokumentasiSesudah',
@@ -3119,6 +3272,43 @@ export const PlantPicaActionScalarFieldEnum = {
 } as const
 
 export type PlantPicaActionScalarFieldEnum = (typeof PlantPicaActionScalarFieldEnum)[keyof typeof PlantPicaActionScalarFieldEnum]
+
+
+export const MinePermitScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  tanggalTerakhirMcu: 'tanggalTerakhirMcu',
+  jenisPermit: 'jenisPermit',
+  tanggalTerbitSks: 'tanggalTerbitSks',
+  tanggalExpiredSks: 'tanggalExpiredSks',
+  catatanSks: 'catatanSks',
+  tanggalExpiredPermit: 'tanggalExpiredPermit',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MinePermitScalarFieldEnum = (typeof MinePermitScalarFieldEnum)[keyof typeof MinePermitScalarFieldEnum]
+
+
+export const RosterScheduleScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  rosterPattern: 'rosterPattern',
+  workDays: 'workDays',
+  offDays: 'offDays',
+  currentPhase: 'currentPhase',
+  cycleStartDate: 'cycleStartDate',
+  nextLeaveDate: 'nextLeaveDate',
+  nextOnSiteDate: 'nextOnSiteDate',
+  shiftGroup: 'shiftGroup',
+  notes: 'notes',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RosterScheduleScalarFieldEnum = (typeof RosterScheduleScalarFieldEnum)[keyof typeof RosterScheduleScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3419,6 +3609,8 @@ export type GlobalOmitConfig = {
   manpowerTicketPlafon?: Prisma.ManpowerTicketPlafonOmit
   ticketUsageHistory?: Prisma.TicketUsageHistoryOmit
   plantPicaAction?: Prisma.PlantPicaActionOmit
+  minePermit?: Prisma.MinePermitOmit
+  rosterSchedule?: Prisma.RosterScheduleOmit
 }
 
 /* Types for Logging */

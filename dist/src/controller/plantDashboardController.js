@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.plantDashboardController = void 0;
 const prisma_1 = require("../lib/prisma");
 const plantHelpers_1 = require("../lib/plantHelpers");
+const psLookup_1 = require("../utils/psLookup");
 const RM_ACCOUNT_CODES = [
     "05110301", // BEBAN SPAREPART
     "05110302", // BEBAN TOOLS
@@ -638,7 +639,7 @@ exports.plantDashboardController = {
             });
             const pmDateWhere = { gte: pmWindow.startDate, lte: pmWindow.endDate };
             const siteWhere = site !== "ALL" ? { jobSite: site } : {};
-            const [piPlans, psPlans, piTargetSetting, psTargetSetting, primeMoversBySite, activeUnitsCount, totalAllUnitsCount, dailyPaReports, closedBreakdownsAgg, openBreakdownsCount, categoryUnitCounts, allBreakdownReports,] = await Promise.all([
+            const [piPlans, psPlans, piTargetSetting, psTargetSetting, primeMoversBySite, activeUnitsCount, totalAllUnitsCount, dailyPaReports, closedBreakdownsAgg, openBreakdownsCount, categoryUnitCounts, allBreakdownReports, allPsItems,] = await Promise.all([
                 prisma_1.prisma.periodicInspectionPlan.findMany({
                     where: { date: pmDateWhere, ...siteWhere },
                     include: { items: true },
@@ -694,6 +695,7 @@ exports.plantDashboardController = {
                         id: true,
                         unitCode: true,
                         woNumber: true,
+                        category: true,
                         component: true,
                         durationHours: true,
                         date: true,
@@ -702,6 +704,17 @@ exports.plantDashboardController = {
                         jobSite: true,
                     },
                     orderBy: [{ date: "desc" }],
+                }),
+                prisma_1.prisma.preventiveMaintenanceItem.findMany({
+                    where: site !== "ALL" ? { plan: { jobSite: site } } : {},
+                    select: {
+                        unitCode: true,
+                        date: true,
+                        serviceType: true,
+                        status: true,
+                        currentHm: true,
+                        currentKm: true,
+                    },
                 }),
             ]);
             const totalUnitsCount = activeUnitsCount;
@@ -929,6 +942,20 @@ exports.plantDashboardController = {
             const pmCompletedCount = psAggregated.summary.totalCompleted;
             const pmTotalCount = psAggregated.summary.totalPlan > 0 ? psAggregated.summary.totalPlan : psAggregated.summary.totalScheduled;
             const pmCompliancePercent = psAggregated.summary.achievementPercent;
+            // Compute Redo PS from DailyBreakdownReport + Last PS (PreventiveMaintenanceItem)
+            const psHistoryMap = (0, psLookup_1.buildPsHistoryMap)(allPsItems);
+            let redoPsCount = 0;
+            for (const bd of allBreakdownReports) {
+                const lastPs = (0, psLookup_1.resolveLastPsForBreakdown)(psHistoryMap, bd.unitCode, bd.date, bd.category);
+                if (lastPs?.isRedoPs) {
+                    redoPsCount++;
+                }
+            }
+            const totalCompletedPsAll = allPsItems.filter((p) => p.status === "Completed").length;
+            const redoPsDenominator = totalCompletedPsAll > 0 ? totalCompletedPsAll : allPsItems.filter((p) => p.status !== "Pending").length;
+            const redoPsPercent = redoPsDenominator > 0
+                ? Math.round((redoPsCount / redoPsDenominator) * 1000) / 10
+                : null;
             const fleetReliability = {
                 pa: realPaData,
                 ma: null, // Operating hours not tracked separately in DB -> show "-"
@@ -951,7 +978,9 @@ exports.plantDashboardController = {
                     targetHours: 4,
                 },
                 redoPs: {
-                    openJobsCount: 0,
+                    openJobsCount: redoPsCount,
+                    totalCount: redoPsCount,
+                    redoPercent: redoPsPercent,
                     targetPercent: 10,
                 },
                 pmCompliance: {

@@ -65,6 +65,7 @@ export type HazardReportMinAggregateOutputType = {
   identifikasiBahaya: string | null
   rincianBahaya: string | null
   tindakanPerbaikan: string | null
+  followUp: string | null
   penanggungJawabArea: string | null
   dokumentasiSebelum: string | null
   dokumentasiSesudah: string | null
@@ -103,6 +104,7 @@ export type HazardReportMaxAggregateOutputType = {
   identifikasiBahaya: string | null
   rincianBahaya: string | null
   tindakanPerbaikan: string | null
+  followUp: string | null
   penanggungJawabArea: string | null
   dokumentasiSebelum: string | null
   dokumentasiSesudah: string | null
@@ -141,6 +143,7 @@ export type HazardReportCountAggregateOutputType = {
   identifikasiBahaya: number
   rincianBahaya: number
   tindakanPerbaikan: number
+  followUp: number
   penanggungJawabArea: number
   dokumentasiSebelum: number
   dokumentasiSesudah: number
@@ -191,6 +194,7 @@ export type HazardReportMinAggregateInputType = {
   identifikasiBahaya?: true
   rincianBahaya?: true
   tindakanPerbaikan?: true
+  followUp?: true
   penanggungJawabArea?: true
   dokumentasiSebelum?: true
   dokumentasiSesudah?: true
@@ -229,6 +233,7 @@ export type HazardReportMaxAggregateInputType = {
   identifikasiBahaya?: true
   rincianBahaya?: true
   tindakanPerbaikan?: true
+  followUp?: true
   penanggungJawabArea?: true
   dokumentasiSebelum?: true
   dokumentasiSesudah?: true
@@ -267,6 +272,7 @@ export type HazardReportCountAggregateInputType = {
   identifikasiBahaya?: true
   rincianBahaya?: true
   tindakanPerbaikan?: true
+  followUp?: true
   penanggungJawabArea?: true
   dokumentasiSebelum?: true
   dokumentasiSesudah?: true
@@ -392,6 +398,7 @@ export type HazardReportGroupByOutputType = {
   identifikasiBahaya: string | null
   rincianBahaya: string | null
   tindakanPerbaikan: string | null
+  followUp: string | null
   penanggungJawabArea: string | null
   dokumentasiSebelum: string | null
   dokumentasiSesudah: string | null
@@ -453,6 +460,7 @@ export type HazardReportWhereInput = {
   identifikasiBahaya?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   rincianBahaya?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   tindakanPerbaikan?: Prisma.StringNullableFilter<"HazardReport"> | string | null
+  followUp?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   penanggungJawabArea?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   dokumentasiSebelum?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   dokumentasiSesudah?: Prisma.StringNullableFilter<"HazardReport"> | string | null
@@ -491,6 +499,7 @@ export type HazardReportOrderByWithRelationInput = {
   identifikasiBahaya?: Prisma.SortOrderInput | Prisma.SortOrder
   rincianBahaya?: Prisma.SortOrderInput | Prisma.SortOrder
   tindakanPerbaikan?: Prisma.SortOrderInput | Prisma.SortOrder
+  followUp?: Prisma.SortOrderInput | Prisma.SortOrder
   penanggungJawabArea?: Prisma.SortOrderInput | Prisma.SortOrder
   dokumentasiSebelum?: Prisma.SortOrderInput | Prisma.SortOrder
   dokumentasiSesudah?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -532,6 +541,7 @@ export type HazardReportWhereUniqueInput = Prisma.AtLeast<{
   identifikasiBahaya?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   rincianBahaya?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   tindakanPerbaikan?: Prisma.StringNullableFilter<"HazardReport"> | string | null
+  followUp?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   penanggungJawabArea?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   dokumentasiSebelum?: Prisma.StringNullableFilter<"HazardReport"> | string | null
   dokumentasiSesudah?: Prisma.StringNullableFilter<"HazardReport"> | string | null
@@ -570,6 +580,7 @@ export type HazardReportOrderByWithAggregationInput = {
   identifikasiBahaya?: Prisma.SortOrderInput | Prisma.SortOrder
   rincianBahaya?: Prisma.SortOrderInput | Prisma.SortOrder
   tindakanPerbaikan?: Prisma.SortOrderInput | Prisma.SortOrder
+  followUp?: Prisma.SortOrderInput | Prisma.SortOrder
   penanggungJawabArea?: Prisma.SortOrderInput | Prisma.SortOrder
   dokumentasiSebelum?: Prisma.SortOrderInput | Prisma.SortOrder
   dokumentasiSesudah?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -616,6 +627,7 @@ export type HazardReportScalarWhereWithAggregatesInput = {
   identifikasiBahaya?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
   rincianBahaya?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
   tindakanPerbaikan?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
+  followUp?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
   penanggungJawabArea?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
   dokumentasiSebelum?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
   dokumentasiSesudah?: Prisma.StringNullableWithAggregatesFilter<"HazardReport"> | string | null
@@ -654,6 +666,7 @@ export type HazardReportCreateInput = {
   identifikasiBahaya?: string | null
   rincianBahaya?: string | null
   tindakanPerbaikan?: string | null
+  followUp?: string | null
   penanggungJawabArea?: string | null
   dokumentasiSebelum?: string | null
   dokumentasiSesudah?: string | null
@@ -692,6 +705,7 @@ export type HazardReportUncheckedCreateInput = {
   identifikasiBahaya?: string | null
   rincianBahaya?: string | null
   tindakanPerbaikan?: string | null
+  followUp?: string | null
   penanggungJawabArea?: string | null
   dokumentasiSebelum?: string | null
   dokumentasiSesudah?: string | null
@@ -730,6 +744,7 @@ export type HazardReportUpdateInput = {
   identifikasiBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rincianBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tindakanPerbaikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   penanggungJawabArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSebelum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSesudah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -768,6 +783,7 @@ export type HazardReportUncheckedUpdateInput = {
   identifikasiBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rincianBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tindakanPerbaikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   penanggungJawabArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSebelum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSesudah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -806,6 +822,7 @@ export type HazardReportCreateManyInput = {
   identifikasiBahaya?: string | null
   rincianBahaya?: string | null
   tindakanPerbaikan?: string | null
+  followUp?: string | null
   penanggungJawabArea?: string | null
   dokumentasiSebelum?: string | null
   dokumentasiSesudah?: string | null
@@ -844,6 +861,7 @@ export type HazardReportUpdateManyMutationInput = {
   identifikasiBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rincianBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tindakanPerbaikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   penanggungJawabArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSebelum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSesudah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -882,6 +900,7 @@ export type HazardReportUncheckedUpdateManyInput = {
   identifikasiBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rincianBahaya?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tindakanPerbaikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   penanggungJawabArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSebelum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dokumentasiSesudah?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -920,6 +939,7 @@ export type HazardReportCountOrderByAggregateInput = {
   identifikasiBahaya?: Prisma.SortOrder
   rincianBahaya?: Prisma.SortOrder
   tindakanPerbaikan?: Prisma.SortOrder
+  followUp?: Prisma.SortOrder
   penanggungJawabArea?: Prisma.SortOrder
   dokumentasiSebelum?: Prisma.SortOrder
   dokumentasiSesudah?: Prisma.SortOrder
@@ -963,6 +983,7 @@ export type HazardReportMaxOrderByAggregateInput = {
   identifikasiBahaya?: Prisma.SortOrder
   rincianBahaya?: Prisma.SortOrder
   tindakanPerbaikan?: Prisma.SortOrder
+  followUp?: Prisma.SortOrder
   penanggungJawabArea?: Prisma.SortOrder
   dokumentasiSebelum?: Prisma.SortOrder
   dokumentasiSesudah?: Prisma.SortOrder
@@ -1001,6 +1022,7 @@ export type HazardReportMinOrderByAggregateInput = {
   identifikasiBahaya?: Prisma.SortOrder
   rincianBahaya?: Prisma.SortOrder
   tindakanPerbaikan?: Prisma.SortOrder
+  followUp?: Prisma.SortOrder
   penanggungJawabArea?: Prisma.SortOrder
   dokumentasiSebelum?: Prisma.SortOrder
   dokumentasiSesudah?: Prisma.SortOrder
@@ -1046,6 +1068,7 @@ export type HazardReportSelect<ExtArgs extends runtime.Types.Extensions.Internal
   identifikasiBahaya?: boolean
   rincianBahaya?: boolean
   tindakanPerbaikan?: boolean
+  followUp?: boolean
   penanggungJawabArea?: boolean
   dokumentasiSebelum?: boolean
   dokumentasiSesudah?: boolean
@@ -1084,6 +1107,7 @@ export type HazardReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   identifikasiBahaya?: boolean
   rincianBahaya?: boolean
   tindakanPerbaikan?: boolean
+  followUp?: boolean
   penanggungJawabArea?: boolean
   dokumentasiSebelum?: boolean
   dokumentasiSesudah?: boolean
@@ -1122,6 +1146,7 @@ export type HazardReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   identifikasiBahaya?: boolean
   rincianBahaya?: boolean
   tindakanPerbaikan?: boolean
+  followUp?: boolean
   penanggungJawabArea?: boolean
   dokumentasiSebelum?: boolean
   dokumentasiSesudah?: boolean
@@ -1160,6 +1185,7 @@ export type HazardReportSelectScalar = {
   identifikasiBahaya?: boolean
   rincianBahaya?: boolean
   tindakanPerbaikan?: boolean
+  followUp?: boolean
   penanggungJawabArea?: boolean
   dokumentasiSebelum?: boolean
   dokumentasiSesudah?: boolean
@@ -1169,7 +1195,7 @@ export type HazardReportSelectScalar = {
   updatedAt?: boolean
 }
 
-export type HazardReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reportNumber" | "date" | "time" | "jobSite" | "project" | "location" | "category" | "riskLevel" | "title" | "description" | "immediateAction" | "correctiveAction" | "reporterName" | "reporterNrp" | "reporterDept" | "reporterJobTitle" | "picName" | "picDept" | "dueDate" | "completionDate" | "status" | "statusGForm" | "jenisPelaporan" | "lokasiBahaya" | "identifikasiBahaya" | "rincianBahaya" | "tindakanPerbaikan" | "penanggungJawabArea" | "dokumentasiSebelum" | "dokumentasiSesudah" | "month" | "week" | "createdAt" | "updatedAt", ExtArgs["result"]["hazardReport"]>
+export type HazardReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reportNumber" | "date" | "time" | "jobSite" | "project" | "location" | "category" | "riskLevel" | "title" | "description" | "immediateAction" | "correctiveAction" | "reporterName" | "reporterNrp" | "reporterDept" | "reporterJobTitle" | "picName" | "picDept" | "dueDate" | "completionDate" | "status" | "statusGForm" | "jenisPelaporan" | "lokasiBahaya" | "identifikasiBahaya" | "rincianBahaya" | "tindakanPerbaikan" | "followUp" | "penanggungJawabArea" | "dokumentasiSebelum" | "dokumentasiSesudah" | "month" | "week" | "createdAt" | "updatedAt", ExtArgs["result"]["hazardReport"]>
 
 export type $HazardReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "HazardReport"
@@ -1203,6 +1229,7 @@ export type $HazardReportPayload<ExtArgs extends runtime.Types.Extensions.Intern
     identifikasiBahaya: string | null
     rincianBahaya: string | null
     tindakanPerbaikan: string | null
+    followUp: string | null
     penanggungJawabArea: string | null
     dokumentasiSebelum: string | null
     dokumentasiSesudah: string | null
@@ -1661,6 +1688,7 @@ export interface HazardReportFieldRefs {
   readonly identifikasiBahaya: Prisma.FieldRef<"HazardReport", 'String'>
   readonly rincianBahaya: Prisma.FieldRef<"HazardReport", 'String'>
   readonly tindakanPerbaikan: Prisma.FieldRef<"HazardReport", 'String'>
+  readonly followUp: Prisma.FieldRef<"HazardReport", 'String'>
   readonly penanggungJawabArea: Prisma.FieldRef<"HazardReport", 'String'>
   readonly dokumentasiSebelum: Prisma.FieldRef<"HazardReport", 'String'>
   readonly dokumentasiSesudah: Prisma.FieldRef<"HazardReport", 'String'>

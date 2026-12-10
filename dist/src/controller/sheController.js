@@ -99,6 +99,7 @@ const getHazards = async (req, res) => {
             identifikasiBahaya: r.identifikasiBahaya || r.title,
             rincianBahaya: r.rincianBahaya || r.description || "",
             tindakanPerbaikan: r.tindakanPerbaikan || r.correctiveAction || "",
+            followUp: r.followUp || undefined,
             penanggungJawabArea: r.penanggungJawabArea || r.picName || "PLANT",
             dokumentasiSebelum: r.dokumentasiSebelum || undefined,
             dokumentasiSesudah: r.dokumentasiSesudah || undefined,
@@ -507,6 +508,7 @@ const createHazard = async (req, res) => {
                 identifikasiBahaya: data.identifikasiBahaya || data.title || null,
                 rincianBahaya: data.rincianBahaya || data.description || null,
                 tindakanPerbaikan: data.tindakanPerbaikan || data.correctiveAction || null,
+                followUp: data.jenisPelaporan === "TTA" ? (data.followUp || null) : null,
                 penanggungJawabArea: data.penanggungJawabArea || data.picDept || "PLANT",
                 dokumentasiSebelum: data.dokumentasiSebelum || data.photoUrl || null,
                 dokumentasiSesudah: data.dokumentasiSesudah || data.evidenceUrl || null,
@@ -534,6 +536,14 @@ const updateHazard = async (req, res) => {
             updates.tindakanPerbaikan = data.tindakanPerbaikan;
         if (data.correctiveAction !== undefined)
             updates.correctiveAction = data.correctiveAction;
+        if (data.followUp !== undefined)
+            updates.followUp = data.followUp || null;
+        if (data.jenisPelaporan !== undefined) {
+            updates.jenisPelaporan = data.jenisPelaporan;
+            if (data.jenisPelaporan !== "TTA") {
+                updates.followUp = null;
+            }
+        }
         if (data.dokumentasiSesudah !== undefined)
             updates.dokumentasiSesudah = data.dokumentasiSesudah;
         if (data.completionDate !== undefined)

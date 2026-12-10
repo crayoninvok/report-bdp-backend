@@ -174,3 +174,13 @@ export type TicketUsageHistory = Prisma.TicketUsageHistoryModel
  * 
  */
 export type PlantPicaAction = Prisma.PlantPicaActionModel
+/**
+ * Model MinePermit
+ * 
+ */
+export type MinePermit = Prisma.MinePermitModel
+/**
+ * Model RosterSchedule
+ * 
+ */
+export type RosterSchedule = Prisma.RosterScheduleModel

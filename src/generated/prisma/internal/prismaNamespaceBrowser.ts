@@ -77,7 +77,9 @@ export const ModelName = {
   SafetyObservation: 'SafetyObservation',
   ManpowerTicketPlafon: 'ManpowerTicketPlafon',
   TicketUsageHistory: 'TicketUsageHistory',
-  PlantPicaAction: 'PlantPicaAction'
+  PlantPicaAction: 'PlantPicaAction',
+  MinePermit: 'MinePermit',
+  RosterSchedule: 'RosterSchedule'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -383,6 +385,8 @@ export const PreventiveMaintenanceItemScalarFieldEnum = {
   nextDueKm: 'nextDueKm',
   nextDueHm: 'nextDueHm',
   notes: 'notes',
+  documentJsaUrl: 'documentJsaUrl',
+  documentPsUrl: 'documentPsUrl',
   buntutSummary: 'buntutSummary',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -578,6 +582,7 @@ export const HazardReportScalarFieldEnum = {
   identifikasiBahaya: 'identifikasiBahaya',
   rincianBahaya: 'rincianBahaya',
   tindakanPerbaikan: 'tindakanPerbaikan',
+  followUp: 'followUp',
   penanggungJawabArea: 'penanggungJawabArea',
   dokumentasiSebelum: 'dokumentasiSebelum',
   dokumentasiSesudah: 'dokumentasiSesudah',
@@ -735,6 +740,43 @@ export const PlantPicaActionScalarFieldEnum = {
 } as const
 
 export type PlantPicaActionScalarFieldEnum = (typeof PlantPicaActionScalarFieldEnum)[keyof typeof PlantPicaActionScalarFieldEnum]
+
+
+export const MinePermitScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  tanggalTerakhirMcu: 'tanggalTerakhirMcu',
+  jenisPermit: 'jenisPermit',
+  tanggalTerbitSks: 'tanggalTerbitSks',
+  tanggalExpiredSks: 'tanggalExpiredSks',
+  catatanSks: 'catatanSks',
+  tanggalExpiredPermit: 'tanggalExpiredPermit',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MinePermitScalarFieldEnum = (typeof MinePermitScalarFieldEnum)[keyof typeof MinePermitScalarFieldEnum]
+
+
+export const RosterScheduleScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  rosterPattern: 'rosterPattern',
+  workDays: 'workDays',
+  offDays: 'offDays',
+  currentPhase: 'currentPhase',
+  cycleStartDate: 'cycleStartDate',
+  nextLeaveDate: 'nextLeaveDate',
+  nextOnSiteDate: 'nextOnSiteDate',
+  shiftGroup: 'shiftGroup',
+  notes: 'notes',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RosterScheduleScalarFieldEnum = (typeof RosterScheduleScalarFieldEnum)[keyof typeof RosterScheduleScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -694,6 +694,8 @@ export type MasterManpowerWhereInput = {
   rawJson?: Prisma.StringNullableFilter<"MasterManpower"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MasterManpower"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MasterManpower"> | Date | string
+  minePermit?: Prisma.XOR<Prisma.MinePermitNullableScalarRelationFilter, Prisma.MinePermitWhereInput> | null
+  rosterSchedule?: Prisma.XOR<Prisma.RosterScheduleNullableScalarRelationFilter, Prisma.RosterScheduleWhereInput> | null
 }
 
 export type MasterManpowerOrderByWithRelationInput = {
@@ -766,6 +768,8 @@ export type MasterManpowerOrderByWithRelationInput = {
   rawJson?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  minePermit?: Prisma.MinePermitOrderByWithRelationInput
+  rosterSchedule?: Prisma.RosterScheduleOrderByWithRelationInput
 }
 
 export type MasterManpowerWhereUniqueInput = Prisma.AtLeast<{
@@ -841,6 +845,8 @@ export type MasterManpowerWhereUniqueInput = Prisma.AtLeast<{
   rawJson?: Prisma.StringNullableFilter<"MasterManpower"> | string | null
   createdAt?: Prisma.DateTimeFilter<"MasterManpower"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MasterManpower"> | Date | string
+  minePermit?: Prisma.XOR<Prisma.MinePermitNullableScalarRelationFilter, Prisma.MinePermitWhereInput> | null
+  rosterSchedule?: Prisma.XOR<Prisma.RosterScheduleNullableScalarRelationFilter, Prisma.RosterScheduleWhereInput> | null
 }, "id" | "employeeId">
 
 export type MasterManpowerOrderByWithAggregationInput = {
@@ -1063,6 +1069,8 @@ export type MasterManpowerCreateInput = {
   rawJson?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  minePermit?: Prisma.MinePermitCreateNestedOneWithoutManpowerInput
+  rosterSchedule?: Prisma.RosterScheduleCreateNestedOneWithoutManpowerInput
 }
 
 export type MasterManpowerUncheckedCreateInput = {
@@ -1135,6 +1143,8 @@ export type MasterManpowerUncheckedCreateInput = {
   rawJson?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  minePermit?: Prisma.MinePermitUncheckedCreateNestedOneWithoutManpowerInput
+  rosterSchedule?: Prisma.RosterScheduleUncheckedCreateNestedOneWithoutManpowerInput
 }
 
 export type MasterManpowerUpdateInput = {
@@ -1207,6 +1217,8 @@ export type MasterManpowerUpdateInput = {
   rawJson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minePermit?: Prisma.MinePermitUpdateOneWithoutManpowerNestedInput
+  rosterSchedule?: Prisma.RosterScheduleUpdateOneWithoutManpowerNestedInput
 }
 
 export type MasterManpowerUncheckedUpdateInput = {
@@ -1279,6 +1291,8 @@ export type MasterManpowerUncheckedUpdateInput = {
   rawJson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minePermit?: Prisma.MinePermitUncheckedUpdateOneWithoutManpowerNestedInput
+  rosterSchedule?: Prisma.RosterScheduleUncheckedUpdateOneWithoutManpowerNestedInput
 }
 
 export type MasterManpowerCreateManyInput = {
@@ -1713,6 +1727,655 @@ export type MasterManpowerMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type MasterManpowerScalarRelationFilter = {
+  is?: Prisma.MasterManpowerWhereInput
+  isNot?: Prisma.MasterManpowerWhereInput
+}
+
+export type MasterManpowerCreateNestedOneWithoutMinePermitInput = {
+  create?: Prisma.XOR<Prisma.MasterManpowerCreateWithoutMinePermitInput, Prisma.MasterManpowerUncheckedCreateWithoutMinePermitInput>
+  connectOrCreate?: Prisma.MasterManpowerCreateOrConnectWithoutMinePermitInput
+  connect?: Prisma.MasterManpowerWhereUniqueInput
+}
+
+export type MasterManpowerUpdateOneRequiredWithoutMinePermitNestedInput = {
+  create?: Prisma.XOR<Prisma.MasterManpowerCreateWithoutMinePermitInput, Prisma.MasterManpowerUncheckedCreateWithoutMinePermitInput>
+  connectOrCreate?: Prisma.MasterManpowerCreateOrConnectWithoutMinePermitInput
+  upsert?: Prisma.MasterManpowerUpsertWithoutMinePermitInput
+  connect?: Prisma.MasterManpowerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MasterManpowerUpdateToOneWithWhereWithoutMinePermitInput, Prisma.MasterManpowerUpdateWithoutMinePermitInput>, Prisma.MasterManpowerUncheckedUpdateWithoutMinePermitInput>
+}
+
+export type MasterManpowerCreateNestedOneWithoutRosterScheduleInput = {
+  create?: Prisma.XOR<Prisma.MasterManpowerCreateWithoutRosterScheduleInput, Prisma.MasterManpowerUncheckedCreateWithoutRosterScheduleInput>
+  connectOrCreate?: Prisma.MasterManpowerCreateOrConnectWithoutRosterScheduleInput
+  connect?: Prisma.MasterManpowerWhereUniqueInput
+}
+
+export type MasterManpowerUpdateOneRequiredWithoutRosterScheduleNestedInput = {
+  create?: Prisma.XOR<Prisma.MasterManpowerCreateWithoutRosterScheduleInput, Prisma.MasterManpowerUncheckedCreateWithoutRosterScheduleInput>
+  connectOrCreate?: Prisma.MasterManpowerCreateOrConnectWithoutRosterScheduleInput
+  upsert?: Prisma.MasterManpowerUpsertWithoutRosterScheduleInput
+  connect?: Prisma.MasterManpowerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MasterManpowerUpdateToOneWithWhereWithoutRosterScheduleInput, Prisma.MasterManpowerUpdateWithoutRosterScheduleInput>, Prisma.MasterManpowerUncheckedUpdateWithoutRosterScheduleInput>
+}
+
+export type MasterManpowerCreateWithoutMinePermitInput = {
+  id?: string
+  employeeId: string
+  fullName: string
+  statusKeaktifan?: string | null
+  barcode?: string | null
+  organization?: string | null
+  jobPosition?: string | null
+  jobLevel?: string | null
+  joinDate?: string | null
+  resignDate?: string | null
+  statusEmployee?: string | null
+  endDate?: string | null
+  signDate?: string | null
+  email?: string | null
+  birthDate?: string | null
+  age?: string | null
+  birthPlace?: string | null
+  citizenIdAddress?: string | null
+  residentialAddress?: string | null
+  npwp?: string | null
+  ptkpStatus?: string | null
+  employeeTaxStatus?: string | null
+  taxConfig?: string | null
+  bankName?: string | null
+  bankAccount?: string | null
+  bankAccountHolder?: string | null
+  bpjsKetenagakerjaan?: string | null
+  bpjsKesehatan?: string | null
+  nik?: string | null
+  mobilePhone?: string | null
+  phone?: string | null
+  branchName?: string | null
+  parentBranchName?: string | null
+  religion?: string | null
+  gender?: string | null
+  maritalStatus?: string | null
+  bloodType?: string | null
+  nationalityCode?: string | null
+  currency?: string | null
+  lengthOfService?: string | null
+  paymentSchedule?: string | null
+  approvalLine?: string | null
+  manager?: string | null
+  grade?: string | null
+  className?: string | null
+  profilePicture?: string | null
+  costCenter?: string | null
+  costCenterCategory?: string | null
+  sbu?: string | null
+  pointOfHire?: string | null
+  tinggiBadan?: string | null
+  beratBadan?: string | null
+  ukuranBaju?: string | null
+  ukuranCelana?: string | null
+  warnaHelm?: string | null
+  safetyShoes?: string | null
+  tglTerakhirMcu?: string | null
+  followUpMcu?: string | null
+  trainingInternal?: string | null
+  trainingExternal?: string | null
+  sertifikasi?: string | null
+  namaIbuKandung?: string | null
+  pendidikan?: string | null
+  jurusan?: string | null
+  kota?: string | null
+  provinsi?: string | null
+  rawJson?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rosterSchedule?: Prisma.RosterScheduleCreateNestedOneWithoutManpowerInput
+}
+
+export type MasterManpowerUncheckedCreateWithoutMinePermitInput = {
+  id?: string
+  employeeId: string
+  fullName: string
+  statusKeaktifan?: string | null
+  barcode?: string | null
+  organization?: string | null
+  jobPosition?: string | null
+  jobLevel?: string | null
+  joinDate?: string | null
+  resignDate?: string | null
+  statusEmployee?: string | null
+  endDate?: string | null
+  signDate?: string | null
+  email?: string | null
+  birthDate?: string | null
+  age?: string | null
+  birthPlace?: string | null
+  citizenIdAddress?: string | null
+  residentialAddress?: string | null
+  npwp?: string | null
+  ptkpStatus?: string | null
+  employeeTaxStatus?: string | null
+  taxConfig?: string | null
+  bankName?: string | null
+  bankAccount?: string | null
+  bankAccountHolder?: string | null
+  bpjsKetenagakerjaan?: string | null
+  bpjsKesehatan?: string | null
+  nik?: string | null
+  mobilePhone?: string | null
+  phone?: string | null
+  branchName?: string | null
+  parentBranchName?: string | null
+  religion?: string | null
+  gender?: string | null
+  maritalStatus?: string | null
+  bloodType?: string | null
+  nationalityCode?: string | null
+  currency?: string | null
+  lengthOfService?: string | null
+  paymentSchedule?: string | null
+  approvalLine?: string | null
+  manager?: string | null
+  grade?: string | null
+  className?: string | null
+  profilePicture?: string | null
+  costCenter?: string | null
+  costCenterCategory?: string | null
+  sbu?: string | null
+  pointOfHire?: string | null
+  tinggiBadan?: string | null
+  beratBadan?: string | null
+  ukuranBaju?: string | null
+  ukuranCelana?: string | null
+  warnaHelm?: string | null
+  safetyShoes?: string | null
+  tglTerakhirMcu?: string | null
+  followUpMcu?: string | null
+  trainingInternal?: string | null
+  trainingExternal?: string | null
+  sertifikasi?: string | null
+  namaIbuKandung?: string | null
+  pendidikan?: string | null
+  jurusan?: string | null
+  kota?: string | null
+  provinsi?: string | null
+  rawJson?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rosterSchedule?: Prisma.RosterScheduleUncheckedCreateNestedOneWithoutManpowerInput
+}
+
+export type MasterManpowerCreateOrConnectWithoutMinePermitInput = {
+  where: Prisma.MasterManpowerWhereUniqueInput
+  create: Prisma.XOR<Prisma.MasterManpowerCreateWithoutMinePermitInput, Prisma.MasterManpowerUncheckedCreateWithoutMinePermitInput>
+}
+
+export type MasterManpowerUpsertWithoutMinePermitInput = {
+  update: Prisma.XOR<Prisma.MasterManpowerUpdateWithoutMinePermitInput, Prisma.MasterManpowerUncheckedUpdateWithoutMinePermitInput>
+  create: Prisma.XOR<Prisma.MasterManpowerCreateWithoutMinePermitInput, Prisma.MasterManpowerUncheckedCreateWithoutMinePermitInput>
+  where?: Prisma.MasterManpowerWhereInput
+}
+
+export type MasterManpowerUpdateToOneWithWhereWithoutMinePermitInput = {
+  where?: Prisma.MasterManpowerWhereInput
+  data: Prisma.XOR<Prisma.MasterManpowerUpdateWithoutMinePermitInput, Prisma.MasterManpowerUncheckedUpdateWithoutMinePermitInput>
+}
+
+export type MasterManpowerUpdateWithoutMinePermitInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  statusKeaktifan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resignDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusEmployee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  endDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  citizenIdAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  residentialAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ptkpStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeTaxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxConfig?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKetenagakerjaan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKesehatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobilePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentBranchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalityCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lengthOfService?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  className?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointOfHire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinggiBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beratBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranBaju?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranCelana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warnaHelm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  safetyShoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tglTerakhirMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingInternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingExternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namaIbuKandung?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jurusan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kota?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rosterSchedule?: Prisma.RosterScheduleUpdateOneWithoutManpowerNestedInput
+}
+
+export type MasterManpowerUncheckedUpdateWithoutMinePermitInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  statusKeaktifan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resignDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusEmployee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  endDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  citizenIdAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  residentialAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ptkpStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeTaxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxConfig?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKetenagakerjaan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKesehatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobilePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentBranchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalityCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lengthOfService?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  className?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointOfHire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinggiBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beratBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranBaju?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranCelana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warnaHelm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  safetyShoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tglTerakhirMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingInternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingExternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namaIbuKandung?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jurusan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kota?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rosterSchedule?: Prisma.RosterScheduleUncheckedUpdateOneWithoutManpowerNestedInput
+}
+
+export type MasterManpowerCreateWithoutRosterScheduleInput = {
+  id?: string
+  employeeId: string
+  fullName: string
+  statusKeaktifan?: string | null
+  barcode?: string | null
+  organization?: string | null
+  jobPosition?: string | null
+  jobLevel?: string | null
+  joinDate?: string | null
+  resignDate?: string | null
+  statusEmployee?: string | null
+  endDate?: string | null
+  signDate?: string | null
+  email?: string | null
+  birthDate?: string | null
+  age?: string | null
+  birthPlace?: string | null
+  citizenIdAddress?: string | null
+  residentialAddress?: string | null
+  npwp?: string | null
+  ptkpStatus?: string | null
+  employeeTaxStatus?: string | null
+  taxConfig?: string | null
+  bankName?: string | null
+  bankAccount?: string | null
+  bankAccountHolder?: string | null
+  bpjsKetenagakerjaan?: string | null
+  bpjsKesehatan?: string | null
+  nik?: string | null
+  mobilePhone?: string | null
+  phone?: string | null
+  branchName?: string | null
+  parentBranchName?: string | null
+  religion?: string | null
+  gender?: string | null
+  maritalStatus?: string | null
+  bloodType?: string | null
+  nationalityCode?: string | null
+  currency?: string | null
+  lengthOfService?: string | null
+  paymentSchedule?: string | null
+  approvalLine?: string | null
+  manager?: string | null
+  grade?: string | null
+  className?: string | null
+  profilePicture?: string | null
+  costCenter?: string | null
+  costCenterCategory?: string | null
+  sbu?: string | null
+  pointOfHire?: string | null
+  tinggiBadan?: string | null
+  beratBadan?: string | null
+  ukuranBaju?: string | null
+  ukuranCelana?: string | null
+  warnaHelm?: string | null
+  safetyShoes?: string | null
+  tglTerakhirMcu?: string | null
+  followUpMcu?: string | null
+  trainingInternal?: string | null
+  trainingExternal?: string | null
+  sertifikasi?: string | null
+  namaIbuKandung?: string | null
+  pendidikan?: string | null
+  jurusan?: string | null
+  kota?: string | null
+  provinsi?: string | null
+  rawJson?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  minePermit?: Prisma.MinePermitCreateNestedOneWithoutManpowerInput
+}
+
+export type MasterManpowerUncheckedCreateWithoutRosterScheduleInput = {
+  id?: string
+  employeeId: string
+  fullName: string
+  statusKeaktifan?: string | null
+  barcode?: string | null
+  organization?: string | null
+  jobPosition?: string | null
+  jobLevel?: string | null
+  joinDate?: string | null
+  resignDate?: string | null
+  statusEmployee?: string | null
+  endDate?: string | null
+  signDate?: string | null
+  email?: string | null
+  birthDate?: string | null
+  age?: string | null
+  birthPlace?: string | null
+  citizenIdAddress?: string | null
+  residentialAddress?: string | null
+  npwp?: string | null
+  ptkpStatus?: string | null
+  employeeTaxStatus?: string | null
+  taxConfig?: string | null
+  bankName?: string | null
+  bankAccount?: string | null
+  bankAccountHolder?: string | null
+  bpjsKetenagakerjaan?: string | null
+  bpjsKesehatan?: string | null
+  nik?: string | null
+  mobilePhone?: string | null
+  phone?: string | null
+  branchName?: string | null
+  parentBranchName?: string | null
+  religion?: string | null
+  gender?: string | null
+  maritalStatus?: string | null
+  bloodType?: string | null
+  nationalityCode?: string | null
+  currency?: string | null
+  lengthOfService?: string | null
+  paymentSchedule?: string | null
+  approvalLine?: string | null
+  manager?: string | null
+  grade?: string | null
+  className?: string | null
+  profilePicture?: string | null
+  costCenter?: string | null
+  costCenterCategory?: string | null
+  sbu?: string | null
+  pointOfHire?: string | null
+  tinggiBadan?: string | null
+  beratBadan?: string | null
+  ukuranBaju?: string | null
+  ukuranCelana?: string | null
+  warnaHelm?: string | null
+  safetyShoes?: string | null
+  tglTerakhirMcu?: string | null
+  followUpMcu?: string | null
+  trainingInternal?: string | null
+  trainingExternal?: string | null
+  sertifikasi?: string | null
+  namaIbuKandung?: string | null
+  pendidikan?: string | null
+  jurusan?: string | null
+  kota?: string | null
+  provinsi?: string | null
+  rawJson?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  minePermit?: Prisma.MinePermitUncheckedCreateNestedOneWithoutManpowerInput
+}
+
+export type MasterManpowerCreateOrConnectWithoutRosterScheduleInput = {
+  where: Prisma.MasterManpowerWhereUniqueInput
+  create: Prisma.XOR<Prisma.MasterManpowerCreateWithoutRosterScheduleInput, Prisma.MasterManpowerUncheckedCreateWithoutRosterScheduleInput>
+}
+
+export type MasterManpowerUpsertWithoutRosterScheduleInput = {
+  update: Prisma.XOR<Prisma.MasterManpowerUpdateWithoutRosterScheduleInput, Prisma.MasterManpowerUncheckedUpdateWithoutRosterScheduleInput>
+  create: Prisma.XOR<Prisma.MasterManpowerCreateWithoutRosterScheduleInput, Prisma.MasterManpowerUncheckedCreateWithoutRosterScheduleInput>
+  where?: Prisma.MasterManpowerWhereInput
+}
+
+export type MasterManpowerUpdateToOneWithWhereWithoutRosterScheduleInput = {
+  where?: Prisma.MasterManpowerWhereInput
+  data: Prisma.XOR<Prisma.MasterManpowerUpdateWithoutRosterScheduleInput, Prisma.MasterManpowerUncheckedUpdateWithoutRosterScheduleInput>
+}
+
+export type MasterManpowerUpdateWithoutRosterScheduleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  statusKeaktifan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resignDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusEmployee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  endDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  citizenIdAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  residentialAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ptkpStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeTaxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxConfig?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKetenagakerjaan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKesehatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobilePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentBranchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalityCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lengthOfService?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  className?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointOfHire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinggiBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beratBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranBaju?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranCelana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warnaHelm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  safetyShoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tglTerakhirMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingInternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingExternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namaIbuKandung?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jurusan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kota?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minePermit?: Prisma.MinePermitUpdateOneWithoutManpowerNestedInput
+}
+
+export type MasterManpowerUncheckedUpdateWithoutRosterScheduleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  statusKeaktifan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resignDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusEmployee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  endDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthPlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  citizenIdAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  residentialAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ptkpStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeTaxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxConfig?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKetenagakerjaan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bpjsKesehatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobilePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentBranchName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationalityCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lengthOfService?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  className?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sbu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointOfHire?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinggiBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  beratBadan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranBaju?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ukuranCelana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warnaHelm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  safetyShoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tglTerakhirMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpMcu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingInternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingExternal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  namaIbuKandung?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jurusan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kota?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawJson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minePermit?: Prisma.MinePermitUncheckedUpdateOneWithoutManpowerNestedInput
+}
+
 
 
 export type MasterManpowerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1785,6 +2448,8 @@ export type MasterManpowerSelect<ExtArgs extends runtime.Types.Extensions.Intern
   rawJson?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  minePermit?: boolean | Prisma.MasterManpower$minePermitArgs<ExtArgs>
+  rosterSchedule?: boolean | Prisma.MasterManpower$rosterScheduleArgs<ExtArgs>
 }, ExtArgs["result"]["masterManpower"]>
 
 export type MasterManpowerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2004,10 +2669,19 @@ export type MasterManpowerSelectScalar = {
 }
 
 export type MasterManpowerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "fullName" | "statusKeaktifan" | "barcode" | "organization" | "jobPosition" | "jobLevel" | "joinDate" | "resignDate" | "statusEmployee" | "endDate" | "signDate" | "email" | "birthDate" | "age" | "birthPlace" | "citizenIdAddress" | "residentialAddress" | "npwp" | "ptkpStatus" | "employeeTaxStatus" | "taxConfig" | "bankName" | "bankAccount" | "bankAccountHolder" | "bpjsKetenagakerjaan" | "bpjsKesehatan" | "nik" | "mobilePhone" | "phone" | "branchName" | "parentBranchName" | "religion" | "gender" | "maritalStatus" | "bloodType" | "nationalityCode" | "currency" | "lengthOfService" | "paymentSchedule" | "approvalLine" | "manager" | "grade" | "className" | "profilePicture" | "costCenter" | "costCenterCategory" | "sbu" | "pointOfHire" | "tinggiBadan" | "beratBadan" | "ukuranBaju" | "ukuranCelana" | "warnaHelm" | "safetyShoes" | "tglTerakhirMcu" | "followUpMcu" | "trainingInternal" | "trainingExternal" | "sertifikasi" | "namaIbuKandung" | "pendidikan" | "jurusan" | "kota" | "provinsi" | "rawJson" | "createdAt" | "updatedAt", ExtArgs["result"]["masterManpower"]>
+export type MasterManpowerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  minePermit?: boolean | Prisma.MasterManpower$minePermitArgs<ExtArgs>
+  rosterSchedule?: boolean | Prisma.MasterManpower$rosterScheduleArgs<ExtArgs>
+}
+export type MasterManpowerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type MasterManpowerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $MasterManpowerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MasterManpower"
-  objects: {}
+  objects: {
+    minePermit: Prisma.$MinePermitPayload<ExtArgs> | null
+    rosterSchedule: Prisma.$RosterSchedulePayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     employeeId: string
@@ -2472,6 +3146,8 @@ readonly fields: MasterManpowerFieldRefs;
  */
 export interface Prisma__MasterManpowerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  minePermit<T extends Prisma.MasterManpower$minePermitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MasterManpower$minePermitArgs<ExtArgs>>): Prisma.Prisma__MinePermitClient<runtime.Types.Result.GetResult<Prisma.$MinePermitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  rosterSchedule<T extends Prisma.MasterManpower$rosterScheduleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MasterManpower$rosterScheduleArgs<ExtArgs>>): Prisma.Prisma__RosterScheduleClient<runtime.Types.Result.GetResult<Prisma.$RosterSchedulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2587,6 +3263,10 @@ export type MasterManpowerFindUniqueArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
+  /**
    * Filter, which MasterManpower to fetch.
    */
   where: Prisma.MasterManpowerWhereUniqueInput
@@ -2605,6 +3285,10 @@ export type MasterManpowerFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
+  /**
    * Filter, which MasterManpower to fetch.
    */
   where: Prisma.MasterManpowerWhereUniqueInput
@@ -2622,6 +3306,10 @@ export type MasterManpowerFindFirstArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the MasterManpower
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
   /**
    * Filter, which MasterManpower to fetch.
    */
@@ -2671,6 +3359,10 @@ export type MasterManpowerFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
+  /**
    * Filter, which MasterManpower to fetch.
    */
   where?: Prisma.MasterManpowerWhereInput
@@ -2718,6 +3410,10 @@ export type MasterManpowerFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the MasterManpower
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
   /**
    * Filter, which MasterManpowers to fetch.
    */
@@ -2767,6 +3463,10 @@ export type MasterManpowerCreateArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
+  /**
    * The data needed to create a MasterManpower.
    */
   data: Prisma.XOR<Prisma.MasterManpowerCreateInput, Prisma.MasterManpowerUncheckedCreateInput>
@@ -2814,6 +3514,10 @@ export type MasterManpowerUpdateArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the MasterManpower
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
   /**
    * The data needed to update a MasterManpower.
    */
@@ -2881,6 +3585,10 @@ export type MasterManpowerUpsertArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
+  /**
    * The filter to search for the MasterManpower to update in case it exists.
    */
   where: Prisma.MasterManpowerWhereUniqueInput
@@ -2907,6 +3615,10 @@ export type MasterManpowerDeleteArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
+  /**
    * Filter which MasterManpower to delete.
    */
   where: Prisma.MasterManpowerWhereUniqueInput
@@ -2927,6 +3639,44 @@ export type MasterManpowerDeleteManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * MasterManpower.minePermit
+ */
+export type MasterManpower$minePermitArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MinePermit
+   */
+  select?: Prisma.MinePermitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MinePermit
+   */
+  omit?: Prisma.MinePermitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MinePermitInclude<ExtArgs> | null
+  where?: Prisma.MinePermitWhereInput
+}
+
+/**
+ * MasterManpower.rosterSchedule
+ */
+export type MasterManpower$rosterScheduleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RosterSchedule
+   */
+  select?: Prisma.RosterScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RosterSchedule
+   */
+  omit?: Prisma.RosterScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RosterScheduleInclude<ExtArgs> | null
+  where?: Prisma.RosterScheduleWhereInput
+}
+
+/**
  * MasterManpower without action
  */
 export type MasterManpowerDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2938,4 +3688,8 @@ export type MasterManpowerDefaultArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the MasterManpower
    */
   omit?: Prisma.MasterManpowerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MasterManpowerInclude<ExtArgs> | null
 }

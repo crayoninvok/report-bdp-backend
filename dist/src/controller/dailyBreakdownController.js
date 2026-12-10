@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.dailyBreakdownController = void 0;
 const prisma_1 = require("../lib/prisma");
 const client_1 = require("../generated/prisma/client");
+const psLookup_1 = require("../utils/psLookup");
 function calculateDurationHours(startTime, finishTime) {
     if (!startTime || !finishTime)
         return 0;
@@ -86,6 +87,26 @@ exports.dailyBreakdownController = {
                     },
                 },
             });
+            // Lookup Last PS from PreventiveMaintenanceItem (inputan PS)
+            const uniqueUnitCodes = Array.from(new Set(list.map((i) => i.unitCode)));
+            const psItems = uniqueUnitCodes.length > 0
+                ? await prisma_1.prisma.preventiveMaintenanceItem.findMany({
+                    where: { unitCode: { in: uniqueUnitCodes } },
+                    select: {
+                        unitCode: true,
+                        date: true,
+                        serviceType: true,
+                        status: true,
+                        currentHm: true,
+                        currentKm: true,
+                    },
+                })
+                : [];
+            const psMap = (0, psLookup_1.buildPsHistoryMap)(psItems);
+            const enrichedList = list.map((item) => ({
+                ...item,
+                lastPs: (0, psLookup_1.resolveLastPsForBreakdown)(psMap, item.unitCode, item.date, item.category),
+            }));
             // Compute summary
             let openCount = 0;
             let closeCount = 0;
@@ -97,7 +118,7 @@ exports.dailyBreakdownController = {
                 TUM: 0,
                 ICM: 0,
             };
-            for (const item of list) {
+            for (const item of enrichedList) {
                 if (item.status === "Close")
                     closeCount++;
                 else
@@ -109,7 +130,7 @@ exports.dailyBreakdownController = {
             }
             return res.json({
                 success: true,
-                data: list,
+                data: enrichedList,
                 summary: {
                     total: list.length,
                     open: openCount,

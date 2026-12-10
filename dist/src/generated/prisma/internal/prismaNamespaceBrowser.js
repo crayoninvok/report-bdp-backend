@@ -48,7 +48,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.NullsOrder = exports.QueryMode = exports.SortOrder = exports.PlantPicaActionScalarFieldEnum = exports.TicketUsageHistoryScalarFieldEnum = exports.ManpowerTicketPlafonScalarFieldEnum = exports.SafetyObservationScalarFieldEnum = exports.WorkAreaInspectionScalarFieldEnum = exports.HazardReportScalarFieldEnum = exports.MasterManpowerScalarFieldEnum = exports.DailyBreakdownReportScalarFieldEnum = exports.DailyPaActivityScalarFieldEnum = exports.DailyPaUnitEntryScalarFieldEnum = exports.DailyPaReportScalarFieldEnum = exports.PlantSettingScalarFieldEnum = exports.PreventiveMaintenanceItemScalarFieldEnum = exports.PreventiveMaintenancePlanScalarFieldEnum = exports.PeriodicInspectionItemScalarFieldEnum = exports.PeriodicInspectionPlanScalarFieldEnum = exports.MasterUnitScalarFieldEnum = exports.GLTransactionScalarFieldEnum = exports.GLExpenseSummaryScalarFieldEnum = exports.GLPeriodScalarFieldEnum = exports.DailyProductionScalarFieldEnum = exports.RiverJournalScalarFieldEnum = exports.PLSummaryOpsItemScalarFieldEnum = exports.PLSummaryOpsScalarFieldEnum = exports.WeeklyReportItemScalarFieldEnum = exports.WeeklyReportScalarFieldEnum = exports.UsersScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
+exports.NullsOrder = exports.QueryMode = exports.SortOrder = exports.RosterScheduleScalarFieldEnum = exports.MinePermitScalarFieldEnum = exports.PlantPicaActionScalarFieldEnum = exports.TicketUsageHistoryScalarFieldEnum = exports.ManpowerTicketPlafonScalarFieldEnum = exports.SafetyObservationScalarFieldEnum = exports.WorkAreaInspectionScalarFieldEnum = exports.HazardReportScalarFieldEnum = exports.MasterManpowerScalarFieldEnum = exports.DailyBreakdownReportScalarFieldEnum = exports.DailyPaActivityScalarFieldEnum = exports.DailyPaUnitEntryScalarFieldEnum = exports.DailyPaReportScalarFieldEnum = exports.PlantSettingScalarFieldEnum = exports.PreventiveMaintenanceItemScalarFieldEnum = exports.PreventiveMaintenancePlanScalarFieldEnum = exports.PeriodicInspectionItemScalarFieldEnum = exports.PeriodicInspectionPlanScalarFieldEnum = exports.MasterUnitScalarFieldEnum = exports.GLTransactionScalarFieldEnum = exports.GLExpenseSummaryScalarFieldEnum = exports.GLPeriodScalarFieldEnum = exports.DailyProductionScalarFieldEnum = exports.RiverJournalScalarFieldEnum = exports.PLSummaryOpsItemScalarFieldEnum = exports.PLSummaryOpsScalarFieldEnum = exports.WeeklyReportItemScalarFieldEnum = exports.WeeklyReportScalarFieldEnum = exports.UsersScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/index-browser"));
 exports.Decimal = runtime.Decimal;
 exports.NullTypes = {
@@ -101,7 +101,9 @@ exports.ModelName = {
     SafetyObservation: 'SafetyObservation',
     ManpowerTicketPlafon: 'ManpowerTicketPlafon',
     TicketUsageHistory: 'TicketUsageHistory',
-    PlantPicaAction: 'PlantPicaAction'
+    PlantPicaAction: 'PlantPicaAction',
+    MinePermit: 'MinePermit',
+    RosterSchedule: 'RosterSchedule'
 };
 /*
  * Enums
@@ -343,6 +345,8 @@ exports.PreventiveMaintenanceItemScalarFieldEnum = {
     nextDueKm: 'nextDueKm',
     nextDueHm: 'nextDueHm',
     notes: 'notes',
+    documentJsaUrl: 'documentJsaUrl',
+    documentPsUrl: 'documentPsUrl',
     buntutSummary: 'buntutSummary',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -510,6 +514,7 @@ exports.HazardReportScalarFieldEnum = {
     identifikasiBahaya: 'identifikasiBahaya',
     rincianBahaya: 'rincianBahaya',
     tindakanPerbaikan: 'tindakanPerbaikan',
+    followUp: 'followUp',
     penanggungJawabArea: 'penanggungJawabArea',
     dokumentasiSebelum: 'dokumentasiSebelum',
     dokumentasiSesudah: 'dokumentasiSesudah',
@@ -642,6 +647,35 @@ exports.PlantPicaActionScalarFieldEnum = {
     targetDate: 'targetDate',
     status: 'status',
     notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.MinePermitScalarFieldEnum = {
+    id: 'id',
+    employeeId: 'employeeId',
+    tanggalTerakhirMcu: 'tanggalTerakhirMcu',
+    jenisPermit: 'jenisPermit',
+    tanggalTerbitSks: 'tanggalTerbitSks',
+    tanggalExpiredSks: 'tanggalExpiredSks',
+    catatanSks: 'catatanSks',
+    tanggalExpiredPermit: 'tanggalExpiredPermit',
+    updatedBy: 'updatedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.RosterScheduleScalarFieldEnum = {
+    id: 'id',
+    employeeId: 'employeeId',
+    rosterPattern: 'rosterPattern',
+    workDays: 'workDays',
+    offDays: 'offDays',
+    currentPhase: 'currentPhase',
+    cycleStartDate: 'cycleStartDate',
+    nextLeaveDate: 'nextLeaveDate',
+    nextOnSiteDate: 'nextOnSiteDate',
+    shiftGroup: 'shiftGroup',
+    notes: 'notes',
+    updatedBy: 'updatedBy',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };

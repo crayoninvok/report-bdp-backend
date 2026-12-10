@@ -52,7 +52,7 @@ exports.MONTH_MAP = {
     sep: 9, sept: 9, september: 9,
     okt: 10, oktober: 10,
     nov: 11, november: 11,
-    des: 12, desember: 12,
+    des: 12, desember: 12, dec: 12, december: 12,
 };
 exports.MONTH_NAMES_ID = [
     "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -80,8 +80,8 @@ function parsePeriodHeader(headerStr) {
     const trimmed = headerStr.trim();
     if (trimmed.toUpperCase().includes("YTD"))
         return null;
-    // Pattern: "01-08 Okt 2026", "1-15 Okt 2026", "01-30 April 2026", etc.
-    const match = trimmed.match(/^(\d{1,2})\s*-\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+    // Pattern: "01-08 Okt 2026", "1-15 Okt 2026", "01-30 April 2026", "01-03 Des2026", etc.
+    const match = trimmed.match(/^(\d{1,2})\s*-\s*(\d{1,2})\s+([A-Za-z]+)\s*(\d{4})$/);
     if (!match)
         return null;
     const startDay = parseInt(match[1], 10);
@@ -232,6 +232,7 @@ async function parseExcelReport(buffer, fileName = "uploaded.xlsx", targetJobSit
                         9: { sny: 107, mph: 108 },
                         10: { sny: 124, mph: 126 },
                         11: { sny: 141, mph: 144 },
+                        12: { sny: 158, mph: 161 },
                     };
                     const cols = sumColMap[p.month];
                     if (cols) {
@@ -289,7 +290,7 @@ async function parseExcelReport(buffer, fileName = "uploaded.xlsx", targetJobSit
                 const mphSumSheetKey = "PL Summary 1 OPS (MPH)";
                 const mphSumSheet = wb.Sheets[mphSumSheetKey] || wb.Sheets[mphSumSheetKey.trim()];
                 const sumColMapMph = {
-                    1: 2, 2: 9, 3: 16, 4: 23, 5: 37, 6: 55, 7: 74, 8: 91, 9: 108, 10: 126, 11: 144,
+                    1: 2, 2: 9, 3: 16, 4: 23, 5: 37, 6: 55, 7: 74, 8: 91, 9: 108, 10: 126, 11: 144, 12: 161,
                 };
                 const baseCol = sumColMapMph[p.month];
                 if (mphSumSheet && baseCol) {
@@ -480,7 +481,21 @@ async function parseExcelReport(buffer, fileName = "uploaded.xlsx", targetJobSit
             });
             let weekNum = existingDb ? existingDb.weekNumber : 1;
             if (!existingDb) {
-                let proposedWeek = priorWeekNumber !== null && priorWeekNumber > 0 ? priorWeekNumber + 1 : 1;
+                let fallbackPrevMonthWeek = 0;
+                if (priorWeekNumber === null) {
+                    const prevMonthReports = existingDbReports.filter((r) => {
+                        const rMonth = new Date(r.endDate).getUTCMonth() + 1;
+                        return r.year === p.year && rMonth < p.month;
+                    });
+                    if (prevMonthReports.length > 0) {
+                        fallbackPrevMonthWeek = Math.max(...prevMonthReports.map((r) => r.weekNumber));
+                    }
+                }
+                let proposedWeek = priorWeekNumber !== null && priorWeekNumber > 0
+                    ? priorWeekNumber + 1
+                    : fallbackPrevMonthWeek > 0
+                        ? fallbackPrevMonthWeek + 1
+                        : 1;
                 // Check if proposedWeek is already taken by an existing report in DB
                 const weekConflict = existingDbReports.find((r) => r.weekNumber === proposedWeek);
                 if (weekConflict) {

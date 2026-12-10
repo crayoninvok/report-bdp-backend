@@ -836,11 +836,17 @@ const getCostOverallDashboard = async (req, res) => {
         else if (requestedSite !== "ALL") {
             where.jobSite = requestedSite;
         }
-        const rawReports = await prisma_1.prisma.weeklyReport.findMany({
-            where,
-            include: { items: true },
-            orderBy: [{ year: "asc" }, { weekNumber: "asc" }],
-        });
+        const [rawReports, plSummaries] = await Promise.all([
+            prisma_1.prisma.weeklyReport.findMany({
+                where,
+                include: { items: true },
+                orderBy: [{ year: "asc" }, { weekNumber: "asc" }],
+            }),
+            prisma_1.prisma.pLSummaryOps.findMany({
+                where: { year: targetYear, ...(where.jobSite ? { jobSite: where.jobSite } : {}) },
+                include: { items: true },
+            }),
+        ]);
         const calcCostPerTon = (cost, tonnage) => {
             return tonnage > 0 ? Math.round(cost / tonnage) : 0;
         };
@@ -1060,7 +1066,7 @@ const getCostOverallDashboard = async (req, res) => {
                 accounts,
             };
         };
-        // A. Build Monthly Units (Month-to-Date: 11 Months Jan - Nov)
+        // A. Build Monthly Units (Month-to-Date: 12 Months Jan - Des)
         const MONTH_CONFIGS = [
             { month: 1, label: "Jan", periodName: "01-31 Jan 2026", weeks: [5] },
             { month: 2, label: "Feb", periodName: "01-28 Feb 2026", weeks: [9] },
@@ -1073,6 +1079,7 @@ const getCostOverallDashboard = async (req, res) => {
             { month: 9, label: "Sept", periodName: "01-30 Sept 2026", weeks: [39] },
             { month: 10, label: "Okt", periodName: "01-31 Okt 2026", weeks: [40, 41, 42, 43] },
             { month: 11, label: "Nov", periodName: "01-26 Nov 2026", weeks: [44, 45, 46, 47] },
+            { month: 12, label: "Des", periodName: "01-03 Des 2026", weeks: [48] },
         ];
         const monthlyUnits = MONTH_CONFIGS.map((mc) => {
             const matchedReports = rawReports.filter((r) => mc.weeks.includes(r.weekNumber));
@@ -1113,6 +1120,49 @@ const getCostOverallDashboard = async (req, res) => {
             }
             else if (latestReportInMonth) {
                 resolvedPeriodName = latestReportInMonth.periodName;
+            }
+            // Overlay authoritative PLSummaryOps for Nov & Des (handles Senyiur 30 Nov vs MPH 26 Nov & Des 01-03)
+            if (mc.month >= 11) {
+                const monthSummaries = plSummaries.filter((s) => s.month === mc.month);
+                if (monthSummaries.length > 0) {
+                    bProd = monthSummaries.reduce((sum, s) => sum + (s.budgetProduksi || 0), 0);
+                    rProd = monthSummaries.reduce((sum, s) => sum + (s.realisasiProduksi || 0), 0);
+                    if (monthSummaries.length === 1 && monthSummaries[0].periodName) {
+                        resolvedPeriodName = monthSummaries[0].periodName;
+                    }
+                    else if (mc.month === 11) {
+                        resolvedPeriodName = "01-30 Nov 2026";
+                    }
+                    else if (mc.month === 12) {
+                        resolvedPeriodName = "01-03 Des 2026";
+                    }
+                    const summaryAccountTotals = new Map();
+                    for (const s of monthSummaries) {
+                        for (const it of s.items) {
+                            const cur = summaryAccountTotals.get(it.accountName) || { b: 0, r: 0 };
+                            cur.b += it.budgetCost || 0;
+                            cur.r += it.realisasiCost || 0;
+                            summaryAccountTotals.set(it.accountName, cur);
+                        }
+                    }
+                    for (const [accName, tot] of summaryAccountTotals) {
+                        const existing = itemsMap.get(accName);
+                        if (existing) {
+                            existing.budgetCost = tot.b;
+                            existing.realisasiCost = tot.r;
+                        }
+                        else {
+                            itemsMap.set(accName, {
+                                budgetCost: tot.b,
+                                realisasiCost: tot.r,
+                                isParent: accounts_1.PARENT_ACCOUNT_NAMES.has(accName),
+                                subCategory: null,
+                                parentName: null,
+                                accountCode: null,
+                            });
+                        }
+                    }
+                }
             }
             return {
                 label: mc.label,

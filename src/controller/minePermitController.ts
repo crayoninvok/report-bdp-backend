@@ -10,6 +10,19 @@ export const ALLOWED_JENIS_PERMIT = [
 
 const MS_PER_DAY = 86_400_000;
 
+/**
+ * Karyawan dengan organisasi BoD (Board of Directors) tidak termasuk
+ * dalam cakupan monitoring Mine Permit, sehingga dikecualikan dari
+ * data, summary, maupun opsi filter departemen.
+ */
+const BOD_DEPARTMENT_PATTERN = /^(b\.?\s*o\.?\s*d\.?|board\s+of\s+directors?)$/i;
+
+function isBodDepartment(organization?: string | null): boolean {
+  const value = (organization || "").trim();
+  if (!value) return false;
+  return BOD_DEPARTMENT_PATTERN.test(value);
+}
+
 function getTodayUtcMs(): number {
   const now = new Date();
   return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
@@ -85,7 +98,10 @@ export const getMinePermits = async (req: Request, res: Response) => {
     const deptSet = new Set<string>();
     const posSet = new Set<string>();
 
-    const allFormatted = manpowerList.map((mp) => {
+    // Exclude Board of Directors rows from the whole Mine Permit dataset
+    const scopedManpower = manpowerList.filter((mp) => !isBodDepartment(mp.organization));
+
+    const allFormatted = scopedManpower.map((mp) => {
       const dept = (mp.organization || "").trim() || "-";
       const pos = (mp.jobPosition || "").trim() || "-";
       if (dept !== "-") deptSet.add(dept);

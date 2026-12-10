@@ -64,6 +64,8 @@ export type PreventiveMaintenanceItemMinAggregateOutputType = {
   nextDueKm: number | null
   nextDueHm: number | null
   notes: string | null
+  documentJsaUrl: string | null
+  documentPsUrl: string | null
   buntutSummary: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -91,6 +93,8 @@ export type PreventiveMaintenanceItemMaxAggregateOutputType = {
   nextDueKm: number | null
   nextDueHm: number | null
   notes: string | null
+  documentJsaUrl: string | null
+  documentPsUrl: string | null
   buntutSummary: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -119,6 +123,8 @@ export type PreventiveMaintenanceItemCountAggregateOutputType = {
   nextDueKm: number
   nextDueHm: number
   notes: number
+  documentJsaUrl: number
+  documentPsUrl: number
   buntutSummary: number
   createdAt: number
   updatedAt: number
@@ -164,6 +170,8 @@ export type PreventiveMaintenanceItemMinAggregateInputType = {
   nextDueKm?: true
   nextDueHm?: true
   notes?: true
+  documentJsaUrl?: true
+  documentPsUrl?: true
   buntutSummary?: true
   createdAt?: true
   updatedAt?: true
@@ -191,6 +199,8 @@ export type PreventiveMaintenanceItemMaxAggregateInputType = {
   nextDueKm?: true
   nextDueHm?: true
   notes?: true
+  documentJsaUrl?: true
+  documentPsUrl?: true
   buntutSummary?: true
   createdAt?: true
   updatedAt?: true
@@ -219,6 +229,8 @@ export type PreventiveMaintenanceItemCountAggregateInputType = {
   nextDueKm?: true
   nextDueHm?: true
   notes?: true
+  documentJsaUrl?: true
+  documentPsUrl?: true
   buntutSummary?: true
   createdAt?: true
   updatedAt?: true
@@ -334,6 +346,8 @@ export type PreventiveMaintenanceItemGroupByOutputType = {
   nextDueKm: number | null
   nextDueHm: number | null
   notes: string | null
+  documentJsaUrl: string | null
+  documentPsUrl: string | null
   buntutSummary: string | null
   createdAt: Date
   updatedAt: Date
@@ -385,6 +399,8 @@ export type PreventiveMaintenanceItemWhereInput = {
   nextDueKm?: Prisma.FloatNullableFilter<"PreventiveMaintenanceItem"> | number | null
   nextDueHm?: Prisma.FloatNullableFilter<"PreventiveMaintenanceItem"> | number | null
   notes?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
+  documentJsaUrl?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
+  documentPsUrl?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
   buntutSummary?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PreventiveMaintenanceItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PreventiveMaintenanceItem"> | Date | string
@@ -415,6 +431,8 @@ export type PreventiveMaintenanceItemOrderByWithRelationInput = {
   nextDueKm?: Prisma.SortOrderInput | Prisma.SortOrder
   nextDueHm?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  documentJsaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  documentPsUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   buntutSummary?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -449,6 +467,8 @@ export type PreventiveMaintenanceItemWhereUniqueInput = Prisma.AtLeast<{
   nextDueKm?: Prisma.FloatNullableFilter<"PreventiveMaintenanceItem"> | number | null
   nextDueHm?: Prisma.FloatNullableFilter<"PreventiveMaintenanceItem"> | number | null
   notes?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
+  documentJsaUrl?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
+  documentPsUrl?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
   buntutSummary?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PreventiveMaintenanceItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PreventiveMaintenanceItem"> | Date | string
@@ -479,6 +499,8 @@ export type PreventiveMaintenanceItemOrderByWithAggregationInput = {
   nextDueKm?: Prisma.SortOrderInput | Prisma.SortOrder
   nextDueHm?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  documentJsaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  documentPsUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   buntutSummary?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -515,6 +537,8 @@ export type PreventiveMaintenanceItemScalarWhereWithAggregatesInput = {
   nextDueKm?: Prisma.FloatNullableWithAggregatesFilter<"PreventiveMaintenanceItem"> | number | null
   nextDueHm?: Prisma.FloatNullableWithAggregatesFilter<"PreventiveMaintenanceItem"> | number | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"PreventiveMaintenanceItem"> | string | null
+  documentJsaUrl?: Prisma.StringNullableWithAggregatesFilter<"PreventiveMaintenanceItem"> | string | null
+  documentPsUrl?: Prisma.StringNullableWithAggregatesFilter<"PreventiveMaintenanceItem"> | string | null
   buntutSummary?: Prisma.StringNullableWithAggregatesFilter<"PreventiveMaintenanceItem"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PreventiveMaintenanceItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PreventiveMaintenanceItem"> | Date | string
@@ -541,6 +565,8 @@ export type PreventiveMaintenanceItemCreateInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -571,6 +597,8 @@ export type PreventiveMaintenanceItemUncheckedCreateInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -597,6 +625,8 @@ export type PreventiveMaintenanceItemUpdateInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -627,6 +657,8 @@ export type PreventiveMaintenanceItemUncheckedUpdateInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -655,6 +687,8 @@ export type PreventiveMaintenanceItemCreateManyInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -681,6 +715,8 @@ export type PreventiveMaintenanceItemUpdateManyMutationInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -709,6 +745,8 @@ export type PreventiveMaintenanceItemUncheckedUpdateManyInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -760,6 +798,8 @@ export type PreventiveMaintenanceItemCountOrderByAggregateInput = {
   nextDueKm?: Prisma.SortOrder
   nextDueHm?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  documentJsaUrl?: Prisma.SortOrder
+  documentPsUrl?: Prisma.SortOrder
   buntutSummary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -795,6 +835,8 @@ export type PreventiveMaintenanceItemMaxOrderByAggregateInput = {
   nextDueKm?: Prisma.SortOrder
   nextDueHm?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  documentJsaUrl?: Prisma.SortOrder
+  documentPsUrl?: Prisma.SortOrder
   buntutSummary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -822,6 +864,8 @@ export type PreventiveMaintenanceItemMinOrderByAggregateInput = {
   nextDueKm?: Prisma.SortOrder
   nextDueHm?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  documentJsaUrl?: Prisma.SortOrder
+  documentPsUrl?: Prisma.SortOrder
   buntutSummary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -949,6 +993,8 @@ export type PreventiveMaintenanceItemCreateWithoutUnitInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -977,6 +1023,8 @@ export type PreventiveMaintenanceItemUncheckedCreateWithoutUnitInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1034,6 +1082,8 @@ export type PreventiveMaintenanceItemScalarWhereInput = {
   nextDueKm?: Prisma.FloatNullableFilter<"PreventiveMaintenanceItem"> | number | null
   nextDueHm?: Prisma.FloatNullableFilter<"PreventiveMaintenanceItem"> | number | null
   notes?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
+  documentJsaUrl?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
+  documentPsUrl?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
   buntutSummary?: Prisma.StringNullableFilter<"PreventiveMaintenanceItem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PreventiveMaintenanceItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PreventiveMaintenanceItem"> | Date | string
@@ -1060,6 +1110,8 @@ export type PreventiveMaintenanceItemCreateWithoutPlanInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1088,6 +1140,8 @@ export type PreventiveMaintenanceItemUncheckedCreateWithoutPlanInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1141,6 +1195,8 @@ export type PreventiveMaintenanceItemCreateManyUnitInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1167,6 +1223,8 @@ export type PreventiveMaintenanceItemUpdateWithoutUnitInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1195,6 +1253,8 @@ export type PreventiveMaintenanceItemUncheckedUpdateWithoutUnitInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1222,6 +1282,8 @@ export type PreventiveMaintenanceItemUncheckedUpdateManyWithoutUnitInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1249,6 +1311,8 @@ export type PreventiveMaintenanceItemCreateManyPlanInput = {
   nextDueKm?: number | null
   nextDueHm?: number | null
   notes?: string | null
+  documentJsaUrl?: string | null
+  documentPsUrl?: string | null
   buntutSummary?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1275,6 +1339,8 @@ export type PreventiveMaintenanceItemUpdateWithoutPlanInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1303,6 +1369,8 @@ export type PreventiveMaintenanceItemUncheckedUpdateWithoutPlanInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1330,6 +1398,8 @@ export type PreventiveMaintenanceItemUncheckedUpdateManyWithoutPlanInput = {
   nextDueKm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   nextDueHm?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentJsaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentPsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buntutSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1360,6 +1430,8 @@ export type PreventiveMaintenanceItemSelect<ExtArgs extends runtime.Types.Extens
   nextDueKm?: boolean
   nextDueHm?: boolean
   notes?: boolean
+  documentJsaUrl?: boolean
+  documentPsUrl?: boolean
   buntutSummary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1390,6 +1462,8 @@ export type PreventiveMaintenanceItemSelectCreateManyAndReturn<ExtArgs extends r
   nextDueKm?: boolean
   nextDueHm?: boolean
   notes?: boolean
+  documentJsaUrl?: boolean
+  documentPsUrl?: boolean
   buntutSummary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1420,6 +1494,8 @@ export type PreventiveMaintenanceItemSelectUpdateManyAndReturn<ExtArgs extends r
   nextDueKm?: boolean
   nextDueHm?: boolean
   notes?: boolean
+  documentJsaUrl?: boolean
+  documentPsUrl?: boolean
   buntutSummary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1450,12 +1526,14 @@ export type PreventiveMaintenanceItemSelectScalar = {
   nextDueKm?: boolean
   nextDueHm?: boolean
   notes?: boolean
+  documentJsaUrl?: boolean
+  documentPsUrl?: boolean
   buntutSummary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PreventiveMaintenanceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "date" | "unitCode" | "serviceType" | "shift" | "status" | "category" | "planStartTime" | "planLeadTime" | "planHmServis" | "actualStartTime" | "actualLeadTime" | "actualHmServis" | "supervisorName" | "mechanicName" | "mechanicNames" | "currentKm" | "currentHm" | "nextDueKm" | "nextDueHm" | "notes" | "buntutSummary" | "createdAt" | "updatedAt", ExtArgs["result"]["preventiveMaintenanceItem"]>
+export type PreventiveMaintenanceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "date" | "unitCode" | "serviceType" | "shift" | "status" | "category" | "planStartTime" | "planLeadTime" | "planHmServis" | "actualStartTime" | "actualLeadTime" | "actualHmServis" | "supervisorName" | "mechanicName" | "mechanicNames" | "currentKm" | "currentHm" | "nextDueKm" | "nextDueHm" | "notes" | "documentJsaUrl" | "documentPsUrl" | "buntutSummary" | "createdAt" | "updatedAt", ExtArgs["result"]["preventiveMaintenanceItem"]>
 export type PreventiveMaintenanceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.PreventiveMaintenancePlanDefaultArgs<ExtArgs>
   unit?: boolean | Prisma.PreventiveMaintenanceItem$unitArgs<ExtArgs>
@@ -1498,6 +1576,8 @@ export type $PreventiveMaintenanceItemPayload<ExtArgs extends runtime.Types.Exte
     nextDueKm: number | null
     nextDueHm: number | null
     notes: string | null
+    documentJsaUrl: string | null
+    documentPsUrl: string | null
     buntutSummary: string | null
     createdAt: Date
     updatedAt: Date
@@ -1948,6 +2028,8 @@ export interface PreventiveMaintenanceItemFieldRefs {
   readonly nextDueKm: Prisma.FieldRef<"PreventiveMaintenanceItem", 'Float'>
   readonly nextDueHm: Prisma.FieldRef<"PreventiveMaintenanceItem", 'Float'>
   readonly notes: Prisma.FieldRef<"PreventiveMaintenanceItem", 'String'>
+  readonly documentJsaUrl: Prisma.FieldRef<"PreventiveMaintenanceItem", 'String'>
+  readonly documentPsUrl: Prisma.FieldRef<"PreventiveMaintenanceItem", 'String'>
   readonly buntutSummary: Prisma.FieldRef<"PreventiveMaintenanceItem", 'String'>
   readonly createdAt: Prisma.FieldRef<"PreventiveMaintenanceItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PreventiveMaintenanceItem", 'DateTime'>
