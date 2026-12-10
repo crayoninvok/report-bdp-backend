@@ -17,6 +17,32 @@ const MONTH_NAMES: Record<number, string> = {
   12: "Des",
 };
 
+/**
+ * Generate the next unused sequential document number (e.g. HZ-MP-2026-0932)
+ * by scanning existing numbers with the given prefix rather than using row count,
+ * preventing P2002 unique-constraint collisions after record deletions.
+ */
+async function generateNextSeqNumber(
+  model: any,
+  field: string,
+  prefix: string
+): Promise<string> {
+  const existing = await model.findMany({
+    where: { [field]: { startsWith: prefix } },
+    select: { [field]: true },
+  });
+  let maxSeq = 0;
+  for (const row of existing) {
+    const val = String(row[field] || "");
+    const suffix = val.slice(prefix.length);
+    const num = parseInt(suffix, 10);
+    if (!Number.isNaN(num) && num > maxSeq) {
+      maxSeq = num;
+    }
+  }
+  return `${prefix}${String(maxSeq + 1).padStart(4, "0")}`;
+}
+
 export const getHazards = async (req: Request, res: Response) => {
   try {
     const { site, search, status, jenis, limit, offset } = req.query;
@@ -519,10 +545,10 @@ export const createHazard = async (req: Request, res: Response) => {
     const year = new Date().getFullYear();
 
     // Generate unique sequential reportNumber
-    const count = await (prisma as any).hazardReport.count({
-      where: { jobSite },
-    });
-    const reportNumber = data.reportNumber || `HZ-${sitePrefix}-${year}-${String(count + 1).padStart(4, "0")}`;
+    const prefix = `HZ-${sitePrefix}-${year}-`;
+    const reportNumber =
+      data.reportNumber ||
+      (await generateNextSeqNumber((prisma as any).hazardReport, "reportNumber", prefix));
 
     const dateVal = data.date || data.tanggalPelaporan ? new Date(data.date || data.tanggalPelaporan) : new Date();
 
@@ -724,10 +750,10 @@ export const createInspection = async (req: Request, res: Response) => {
     const sitePrefix = jobSite === "MuaraPahu" ? "MP" : "SN";
     const year = new Date().getFullYear();
 
-    const count = await (prisma as any).workAreaInspection.count({
-      where: { jobSite },
-    });
-    const inspectionNumber = data.inspectionNumber || `INS-${sitePrefix}-${year}-${String(count + 1).padStart(4, "0")}`;
+    const prefix = `INS-${sitePrefix}-${year}-`;
+    const inspectionNumber =
+      data.inspectionNumber ||
+      (await generateNextSeqNumber((prisma as any).workAreaInspection, "inspectionNumber", prefix));
 
     const dateVal = data.tanggalInspeksi ? new Date(data.tanggalInspeksi) : new Date();
 
@@ -948,10 +974,10 @@ export const createObservation = async (req: Request, res: Response) => {
     const sitePrefix = jobSite === "MuaraPahu" ? "MP" : "SN";
     const year = new Date().getFullYear();
 
-    const count = await (prisma as any).safetyObservation.count({
-      where: { jobSite },
-    });
-    const observationNumber = data.observationNumber || `OBS-${sitePrefix}-${year}-${String(count + 1).padStart(4, "0")}`;
+    const prefix = `OBS-${sitePrefix}-${year}-`;
+    const observationNumber =
+      data.observationNumber ||
+      (await generateNextSeqNumber((prisma as any).safetyObservation, "observationNumber", prefix));
 
     const dateVal = data.tanggalObservasi ? new Date(data.tanggalObservasi) : new Date();
 
