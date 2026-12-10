@@ -798,4 +798,44 @@ model IncidentReport {
   @@index([status])
 }
 
+model OccupiedRoom {
+  id                String   @id @default(uuid())
+  jobSite           String   // "MuaraPahu" | "Senyiur"
+  noKamar           String
+  noBed             String
+  blokTipe          String   // "Staff" | "Non Staff 1" | "Non Staff 2" | "Srikandi" | "Operator 1" | "Operator 2"
+  kapasitas         Int      @default(2)
+  namaKaryawan      String?
+  nrp               String?
+  departemenJabatan String?
+  statusKaryawan    String   @default("Onsite") // "Onsite" | "Cuti" | "Kosong"
+  tglCheckIn        String?  // YYYY-MM-DD
+  rencanaCutiOut    String?  // YYYY-MM-DD
+  statusKamar       String   @default("Terisi") // "Terisi" | "Tidak Terisi"
+  readinessRoom     String   @default("Ready") // "Ready" | "Not Ready"
+  remarkRoom        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([jobSite])
+  @@index([blokTipe])
+  @@index([noKamar])
+}
+
+model OccupiedRoomPica {
+  id                  String   @id @default(uuid())
+  jobSite             String   // "MuaraPahu" | "Senyiur"
+  noKamar             String
+  issue               String
+  activity            String?
+  tanggalDilaksanakan String?  // YYYY-MM-DD
+  picture             String?
+  status              String   @default("Open") // "Open" | "Close"
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([jobSite])
+  @@index([status])
+}
+
 

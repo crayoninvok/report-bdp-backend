@@ -13,6 +13,7 @@ import volvoRouter from "./router/volvoRouter";
 import manpowerRouter from "./router/manpowerRouter";
 import sheRouter from "./router/sheRouter";
 import ticketPlafonRouter from "./router/ticketPlafonRouter";
+import occupiedBuildingRouter from "./router/occupiedBuildingRouter";
 
 dotenv.config();
 
@@ -68,6 +69,7 @@ app.use("/api/volvo", volvoRouter);
 app.use("/api/manpower", manpowerRouter);
 app.use("/api/she", sheRouter);
 app.use("/api/ticket-plafon", ticketPlafonRouter);
+app.use("/api/occupied-building", occupiedBuildingRouter);
 
 
 // Start server locally (on Vercel, serverless function invokes exported app)
