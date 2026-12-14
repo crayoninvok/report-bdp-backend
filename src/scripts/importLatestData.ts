@@ -8,11 +8,11 @@ import { JobSite } from '../generated/prisma/client';
 
 async function main() {
   console.log('========================================================');
-  console.log('STARTING UPDATE FOR FINANCIAL REPORT (W48) & GL DATA');
+  console.log('STARTING UPDATE FOR FINANCIAL REPORT (W49) & GL DATA');
   console.log('========================================================\n');
 
   const rootDir = path.resolve(__dirname, '../../..');
-  const lapKeuPath = path.join(rootDir, '12.26 - Lap Keu BDP 1 Update - YTD Desember 2026 (04122026) Site (1).xlsx');
+  const lapKeuPath = path.join(rootDir, '12.26 - Lap Keu BDP 1 Update - YTD Desember 2026 (11122026) Site.xlsx');
   const glPath = path.join(rootDir, 'GL Produksi Des 2026 (04122026).xls');
 
   // ==========================================
@@ -32,29 +32,31 @@ async function main() {
   const savedReports: any[] = [];
   const siteYearMonths = new Set<string>();
 
-  // Reset week >= 48 so Senyiur stays at W48 (merged 27-30 Nov + 01-03 Des)
+  // Reset week >= 49 so W48 stays intact while W49 (04-10 Des 2026) is cleanly upserted
   await prisma.weeklyReport.deleteMany({
-    where: { year: 2026, weekNumber: { gte: 48 } },
+    where: { year: 2026, weekNumber: { gte: 49 } },
   });
 
-  const snyNovEnd = parseResult.reports.find(
-    (r) => r.jobSite === 'Senyiur' && r.periodName === '27-30 Nov 2026'
-  );
-  const snyDes = parseResult.reports.find(
-    (r) => r.jobSite === 'Senyiur' && r.periodName === '01-03 Des 2026'
-  );
+  const existingMph48 = await prisma.weeklyReport.findUnique({
+    where: { jobSite_year_weekNumber: { jobSite: 'MuaraPahu', year: 2026, weekNumber: 48 } },
+  });
+  const MPH_DES10_MTD_BUDGET = 341935.48387096776; // From PL Summary 1 OPS (MPH) Col 161 (01-10 Des 2026)
 
   for (const rep of parseResult.reports) {
-    if (
-      rep.jobSite === 'Senyiur' &&
-      (rep.periodName === '27-30 Nov 2026' || rep.periodName === '01-03 Des 2026')
-    ) {
+    if (rep.weekNumber === 48) {
       continue;
     }
-    // If MuaraPahu W47/W48 weekly budget is 0, set standard weekly budget (34,100 ton/day * 7 days = 238,700)
     let weeklyBudget = rep.produksi.weeklyBudget;
-    if (rep.jobSite === 'MuaraPahu' && (rep.weekNumber === 47 || rep.weekNumber === 48) && weeklyBudget === 0) {
+    let mtdBudget = rep.produksi.rawBudget;
+    if (rep.jobSite === 'MuaraPahu' && rep.weekNumber === 47 && weeklyBudget === 0) {
       weeklyBudget = 238700;
+    }
+    if (rep.jobSite === 'MuaraPahu' && rep.weekNumber === 49) {
+      if (mtdBudget === 0) mtdBudget = MPH_DES10_MTD_BUDGET;
+      if (weeklyBudget === 0) {
+        const prevMtd = existingMph48?.mtdBudgetProduksi || 102580.64516129;
+        weeklyBudget = Math.max(0, mtdBudget - prevMtd);
+      }
     }
 
     const saved = await prisma.weeklyReport.upsert({
@@ -71,7 +73,7 @@ async function main() {
         endDate: new Date(rep.endDate),
         budgetProduksi: weeklyBudget,
         realisasiProduksi: rep.produksi.weeklyRealisasi,
-        mtdBudgetProduksi: rep.produksi.rawBudget,
+        mtdBudgetProduksi: mtdBudget,
         mtdRealisasiProduksi: rep.produksi.rawRealisasi,
         ytdBudgetProduksi: rep.produksi.ytdBudget,
         ytdRealisasiProduksi: rep.produksi.ytdRealisasi,
@@ -86,7 +88,7 @@ async function main() {
         weekNumber: rep.weekNumber,
         budgetProduksi: weeklyBudget,
         realisasiProduksi: rep.produksi.weeklyRealisasi,
-        mtdBudgetProduksi: rep.produksi.rawBudget,
+        mtdBudgetProduksi: mtdBudget,
         mtdRealisasiProduksi: rep.produksi.rawRealisasi,
         ytdBudgetProduksi: rep.produksi.ytdBudget,
         ytdRealisasiProduksi: rep.produksi.ytdRealisasi,
@@ -142,74 +144,6 @@ async function main() {
     siteYearMonths.add(`${rep.jobSite}_${rep.year}_${m || 12}`);
   }
 
-  // Merge Senyiur 27-30 Nov 2026 + 01-03 Des 2026 into W48
-  if (snyNovEnd && snyDes) {
-    const desMap = new Map(snyDes.items.map((i) => [i.accountName, i]));
-    const saved48 = await prisma.weeklyReport.upsert({
-      where: {
-        jobSite_year_weekNumber: { jobSite: 'Senyiur', year: 2026, weekNumber: 48 },
-      },
-      update: {
-        periodName: '27 Nov - 03 Des 2026',
-        startDate: new Date(snyNovEnd.startDate),
-        endDate: new Date(snyDes.endDate),
-        budgetProduksi: snyNovEnd.produksi.weeklyBudget + snyDes.produksi.weeklyBudget,
-        realisasiProduksi: snyNovEnd.produksi.weeklyRealisasi + snyDes.produksi.weeklyRealisasi,
-        mtdBudgetProduksi: snyDes.produksi.rawBudget,
-        mtdRealisasiProduksi: snyDes.produksi.rawRealisasi,
-        ytdBudgetProduksi: snyDes.produksi.ytdBudget,
-        ytdRealisasiProduksi: snyDes.produksi.ytdRealisasi,
-        status: 'Final',
-      },
-      create: {
-        jobSite: 'Senyiur',
-        periodName: '27 Nov - 03 Des 2026',
-        startDate: new Date(snyNovEnd.startDate),
-        endDate: new Date(snyDes.endDate),
-        year: 2026,
-        weekNumber: 48,
-        budgetProduksi: snyNovEnd.produksi.weeklyBudget + snyDes.produksi.weeklyBudget,
-        realisasiProduksi: snyNovEnd.produksi.weeklyRealisasi + snyDes.produksi.weeklyRealisasi,
-        mtdBudgetProduksi: snyDes.produksi.rawBudget,
-        mtdRealisasiProduksi: snyDes.produksi.rawRealisasi,
-        ytdBudgetProduksi: snyDes.produksi.ytdBudget,
-        ytdRealisasiProduksi: snyDes.produksi.ytdRealisasi,
-        status: 'Final',
-      },
-    });
-    await prisma.weeklyReportItem.deleteMany({ where: { reportId: saved48.id } });
-    await prisma.weeklyReportItem.createMany({
-      data: snyNovEnd.items.map((it) => {
-        const d = desMap.get(it.accountName);
-        return {
-          reportId: saved48.id,
-          accountName: it.accountName,
-          accountCode: it.accountCode,
-          costBehavior: it.costBehavior,
-          accountGroup: it.accountGroup,
-          subCategory: it.subCategory,
-          isParent: it.isParent,
-          parentName: it.parentName,
-          orderIndex: it.orderIndex,
-          budgetCost: it.weeklyBudgetCost + (d?.weeklyBudgetCost || 0),
-          realisasiCost: it.weeklyRealisasiCost + (d?.weeklyRealisasiCost || 0),
-          mtdBudgetCost: d?.rawBudgetCost ?? it.rawBudgetCost,
-          mtdRealisasiCost: d?.rawRealisasiCost ?? it.rawRealisasiCost,
-          ytdBudgetCost: d?.ytdBudgetCost ?? it.ytdBudgetCost,
-          ytdRealisasiCost: d?.ytdRealisasiCost ?? it.ytdRealisasiCost,
-        };
-      }),
-    });
-    savedReports.push({
-      site: saved48.jobSite,
-      week: saved48.weekNumber,
-      period: saved48.periodName,
-      prodReal: saved48.realisasiProduksi,
-      prodBudget: saved48.budgetProduksi,
-      itemsCount: snyNovEnd.items.length,
-    });
-  }
-
   console.log(`Successfully upserted ${savedReports.length} weekly reports into WeeklyReport & WeeklyReportItem.`);
 
   // Synchronize Month in PLSummaryOps (1..10 via syncSummaryForMonth, 11..12 via exact Excel MTD)
@@ -252,17 +186,19 @@ async function main() {
     'BEBAN PENYUSUTAN DAN AMORTISASI - SITE',
   ];
   const mtdTargets = [
-    { site: 'Senyiur', month: 11, period: '27-30 Nov 2026', label: '01-30 Nov 2026', mLabel: 'Nov' },
-    { site: 'Senyiur', month: 12, period: '01-03 Des 2026', label: '01-03 Des 2026', mLabel: 'Dec' },
+    { site: 'Senyiur', month: 12, period: '04-10 Des 2026', label: '01-10 Des 2026', mLabel: 'Dec' },
     { site: 'MuaraPahu', month: 11, period: '20-26 Nov 2026', label: '01-26 Nov 2026', mLabel: 'Nov' },
-    { site: 'MuaraPahu', month: 12, period: '01-03 Des 2026', label: '01-03 Des 2026', mLabel: 'Dec' },
+    { site: 'MuaraPahu', month: 12, period: '04-10 Des 2026', label: '01-10 Des 2026', mLabel: 'Dec' },
   ];
   for (const t of mtdTargets) {
     const rep = parseResult.reports.find(
       (r) => r.jobSite === t.site && r.month === t.month && r.periodName === t.period
     );
     if (!rep) continue;
-    const budProd = rep.produksi.rawBudget;
+    const budProd =
+      t.site === 'MuaraPahu' && t.month === 12 && rep.produksi.rawBudget === 0
+        ? MPH_DES10_MTD_BUDGET
+        : rep.produksi.rawBudget;
     const realProd = rep.produksi.rawRealisasi;
     const achProd = budProd > 0 ? (realProd / budProd) * 100 : 0;
     const acctMap = new Map<string, { budget: number; realisasi: number }>();
@@ -430,12 +366,13 @@ async function main() {
   // VERIFICATION
   // ==========================================
   console.log('\n--- VERIFICATION ---');
-  const w48Reports = await prisma.weeklyReport.findMany({
-    where: { weekNumber: 48, year: 2026 },
+  const w49Reports = await prisma.weeklyReport.findMany({
+    where: { weekNumber: { in: [48, 49] }, year: 2026 },
+    orderBy: [{ jobSite: 'asc' }, { weekNumber: 'asc' }],
     include: { _count: { select: { items: true } } },
   });
-  console.log('Week 48 Reports in DB:');
-  w48Reports.forEach((r) => {
+  console.log('Week 48 & 49 Reports in DB:');
+  w49Reports.forEach((r) => {
     console.log(`  Site: ${r.jobSite}, Week: W${r.weekNumber}, Period: "${r.periodName}", Realisasi: ${r.realisasiProduksi.toLocaleString('id-ID')} Ton, Budget: ${r.budgetProduksi.toLocaleString('id-ID')} Ton, Items: ${r._count.items}`);
   });
 
