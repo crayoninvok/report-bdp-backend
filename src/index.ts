@@ -14,6 +14,7 @@ import manpowerRouter from "./router/manpowerRouter";
 import sheRouter from "./router/sheRouter";
 import ticketPlafonRouter from "./router/ticketPlafonRouter";
 import occupiedBuildingRouter from "./router/occupiedBuildingRouter";
+import internalMemoRouter from "./router/internalMemoRouter";
 
 dotenv.config();
 
@@ -70,6 +71,7 @@ app.use("/api/manpower", manpowerRouter);
 app.use("/api/she", sheRouter);
 app.use("/api/ticket-plafon", ticketPlafonRouter);
 app.use("/api/occupied-building", occupiedBuildingRouter);
+app.use("/api/internal-memo", internalMemoRouter);
 
 
 // Start server locally (on Vercel, serverless function invokes exported app)

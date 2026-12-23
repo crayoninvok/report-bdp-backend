@@ -850,4 +850,26 @@ model OccupiedBuilding {
   @@index([jobSite])
 }
 
+model InternalMemo {
+  id             String   @id @default(uuid())
+  memoNumber     String   @unique
+  tanggal        String   // YYYY-MM-DD
+  jobSite        String   @default("ALL") // "ALL" | "MuaraPahu" | "Senyiur"
+  perihal        String
+  kepada         String
+  dari           String   @default("HRD & GA")
+  kategori       String   @default("Umum")
+  prioritas      String   @default("Normal") // "Normal" | "Penting" | "Rahasia"
+  isiMemo        String
+  lampiranUrl    String?
+  status         String   @default("Draft") // "Draft" | "Terbit" | "Arsip"
+  createdByEmail String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tanggal])
+  @@index([status])
+  @@index([kategori])
+}
+
 
