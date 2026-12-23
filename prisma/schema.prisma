@@ -854,10 +854,11 @@ model InternalMemo {
   id             String   @id @default(uuid())
   memoNumber     String   @unique
   tanggal        String   // YYYY-MM-DD
+  effectiveDate  String?  // YYYY-MM-DD (Opsional)
   jobSite        String   @default("ALL") // "ALL" | "MuaraPahu" | "Senyiur"
   perihal        String
   kepada         String
-  dari           String   @default("HRD & GA")
+  dari           String   @default("Manajemen PT Batara Dharma Persada")
   kategori       String   @default("Umum")
   prioritas      String   @default("Normal") // "Normal" | "Penting" | "Rahasia"
   isiMemo        String

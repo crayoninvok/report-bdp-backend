@@ -55,11 +55,27 @@ export const getInternalMemos = async (req: Request, res: Response) => {
 export const createInternalMemo = async (req: Request, res: Response) => {
   try {
     const d = req.body || {};
-    const year = new Date().getFullYear();
-    const prefix = `IM-BDP-${year}-`;
-    const memoNumber =
-      d.memoNumber ||
-      (await generateNextSeqNumber((prisma as any).internalMemo, "memoNumber", prefix));
+    const tanggal = d.tanggal || new Date().toISOString().slice(0, 10);
+    const yearMatch = String(tanggal).match(/^(\d{4})/);
+    const year = yearMatch ? yearMatch[1] : String(new Date().getFullYear());
+
+    let memoNumber = d.memoNumber ? String(d.memoNumber).trim() : "";
+    if (!memoNumber) {
+      // Auto-generate INT-IM.00XX-YYYY (scanning existing numbers for that year)
+      const existing = await (prisma as any).internalMemo.findMany({
+        where: { memoNumber: { endsWith: `-${year}` } },
+        select: { memoNumber: true },
+      });
+      let maxSeq = 0;
+      for (const row of existing) {
+        const m = String(row.memoNumber || "").match(/INT-IM\.(\d+)-\d{4}$/i);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (!Number.isNaN(n) && n > maxSeq) maxSeq = n;
+        }
+      }
+      memoNumber = `INT-IM.${String(maxSeq + 1).padStart(4, "0")}-${year}`;
+    }
 
     const userEmail = String(req.headers["x-user-email"] || "")
       .trim()
@@ -68,16 +84,17 @@ export const createInternalMemo = async (req: Request, res: Response) => {
     const created = await (prisma as any).internalMemo.create({
       data: {
         memoNumber,
-        tanggal: d.tanggal || new Date().toISOString().slice(0, 10),
+        tanggal,
+        effectiveDate: d.effectiveDate || null,
         jobSite: d.jobSite || "ALL",
         perihal: d.perihal || "-",
         kepada: d.kepada || "-",
-        dari: d.dari || "HRD & GA",
+        dari: d.dari || "Manajemen PT Batara Dharma Persada",
         kategori: d.kategori || "Umum",
         prioritas: d.prioritas || "Normal",
         isiMemo: d.isiMemo || "-",
         lampiranUrl: d.lampiranUrl || null,
-        status: d.status || "Draft",
+        status: d.status || "Terbit",
         createdByEmail: userEmail || d.createdByEmail || null,
       },
     });
@@ -94,7 +111,9 @@ export const updateInternalMemo = async (req: Request, res: Response) => {
     const d = req.body || {};
     const payload: any = {};
     for (const f of [
+      "memoNumber",
       "tanggal",
+      "effectiveDate",
       "jobSite",
       "perihal",
       "kepada",
