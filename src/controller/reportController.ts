@@ -1244,7 +1244,7 @@ export const getCostOverallDashboard = async (req: Request, res: Response) => {
       { month: 9, label: "Sept", periodName: "01-30 Sept 2026", weeks: [39] },
       { month: 10, label: "Okt", periodName: "01-31 Okt 2026", weeks: [40, 41, 42, 43] },
       { month: 11, label: "Nov", periodName: "01-26 Nov 2026", weeks: [44, 45, 46, 47] },
-      { month: 12, label: "Des", periodName: "01-10 Des 2026", weeks: [48, 49] },
+      { month: 12, label: "Des", periodName: "01-27 Des 2026", weeks: [48, 49, 50, 51] },
     ];
 
     const monthlyUnits: PeriodReportUnit[] = MONTH_CONFIGS.map((mc) => {
@@ -1309,7 +1309,7 @@ export const getCostOverallDashboard = async (req: Request, res: Response) => {
           } else if (mc.month === 11) {
             resolvedPeriodName = "01-30 Nov 2026";
           } else if (mc.month === 12) {
-            resolvedPeriodName = "01-10 Des 2026";
+            resolvedPeriodName = "01-27 Des 2026";
           }
 
           const summaryAccountTotals = new Map<string, { b: number; r: number }>();

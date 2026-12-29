@@ -8,12 +8,15 @@ import { JobSite } from '../generated/prisma/client';
 
 async function main() {
   console.log('========================================================');
-  console.log('STARTING UPDATE FOR FINANCIAL REPORT (W49) & GL DATA');
+  console.log('STARTING UPDATE FOR FINANCIAL REPORT (W50 / 01-27 DES) & GL DATA');
   console.log('========================================================\n');
 
   const rootDir = path.resolve(__dirname, '../../..');
-  const lapKeuPath = path.join(rootDir, '12.26 - Lap Keu BDP 1 Update - YTD Desember 2026 (11122026) Site.xlsx');
-  const glPath = path.join(rootDir, 'GL Produksi Des 2026 (04122026).xls');
+  const lapKeuPath = path.join(rootDir, '12.26 - Lap Keu BDP 1 Update - YTD Desember 2026 (27122026) Site.xlsx');
+  const glFiles = [
+    'GL Produksi Des 2026 (11122026).xls',
+    'GL Produksi Des 2026 (28122026).xls',
+  ];
 
   // ==========================================
   // PART 1: UPDATE FINANCIAL REPORT (W47 & ALL)
@@ -32,31 +35,35 @@ async function main() {
   const savedReports: any[] = [];
   const siteYearMonths = new Set<string>();
 
-  // Reset week >= 49 so W48 stays intact while W49 (04-10 Des 2026) is cleanly upserted
+  // Reset week >= 50 so W48 & W49 stay intact while W50 (11-27 Des 2026) is cleanly upserted
   await prisma.weeklyReport.deleteMany({
-    where: { year: 2026, weekNumber: { gte: 49 } },
+    where: { year: 2026, weekNumber: { gte: 50 } },
   });
 
-  const existingMph48 = await prisma.weeklyReport.findUnique({
-    where: { jobSite_year_weekNumber: { jobSite: 'MuaraPahu', year: 2026, weekNumber: 48 } },
+  const existingMph49 = await prisma.weeklyReport.findUnique({
+    where: { jobSite_year_weekNumber: { jobSite: 'MuaraPahu', year: 2026, weekNumber: 49 } },
   });
-  const MPH_DES10_MTD_BUDGET = 341935.48387096776; // From PL Summary 1 OPS (MPH) Col 161 (01-10 Des 2026)
+  const MPH_DES27_MTD_BUDGET = 928451.6129032257; // From PL Summary 1 OPS (MPH) Col 161 (01-27 Des 2026)
+  const MPH_DES27_MTD_REAL = 949801.89; // From PL Summary 1 OPS (MPH) Col 161 (01-27 Des 2026)
 
   for (const rep of parseResult.reports) {
-    if (rep.weekNumber === 48) {
+    if (rep.weekNumber === 48 || rep.weekNumber === 49) {
       continue;
     }
     let weeklyBudget = rep.produksi.weeklyBudget;
+    let weeklyRealisasi = rep.produksi.weeklyRealisasi;
     let mtdBudget = rep.produksi.rawBudget;
+    let mtdRealisasi = rep.produksi.rawRealisasi;
     if (rep.jobSite === 'MuaraPahu' && rep.weekNumber === 47 && weeklyBudget === 0) {
       weeklyBudget = 238700;
     }
-    if (rep.jobSite === 'MuaraPahu' && rep.weekNumber === 49) {
-      if (mtdBudget === 0) mtdBudget = MPH_DES10_MTD_BUDGET;
-      if (weeklyBudget === 0) {
-        const prevMtd = existingMph48?.mtdBudgetProduksi || 102580.64516129;
-        weeklyBudget = Math.max(0, mtdBudget - prevMtd);
-      }
+    if (rep.jobSite === 'MuaraPahu' && rep.weekNumber >= 50) {
+      mtdBudget = MPH_DES27_MTD_BUDGET;
+      mtdRealisasi = MPH_DES27_MTD_REAL;
+      const prevBud = existingMph49?.mtdBudgetProduksi || 341935.48387096776;
+      const prevReal = existingMph49?.mtdRealisasiProduksi || 350905.49;
+      weeklyBudget = Math.max(0, mtdBudget - prevBud);
+      weeklyRealisasi = Math.max(0, mtdRealisasi - prevReal);
     }
 
     const saved = await prisma.weeklyReport.upsert({
@@ -72,9 +79,9 @@ async function main() {
         startDate: new Date(rep.startDate),
         endDate: new Date(rep.endDate),
         budgetProduksi: weeklyBudget,
-        realisasiProduksi: rep.produksi.weeklyRealisasi,
+        realisasiProduksi: weeklyRealisasi,
         mtdBudgetProduksi: mtdBudget,
-        mtdRealisasiProduksi: rep.produksi.rawRealisasi,
+        mtdRealisasiProduksi: mtdRealisasi,
         ytdBudgetProduksi: rep.produksi.ytdBudget,
         ytdRealisasiProduksi: rep.produksi.ytdRealisasi,
         status: 'Final',
@@ -87,9 +94,9 @@ async function main() {
         year: rep.year,
         weekNumber: rep.weekNumber,
         budgetProduksi: weeklyBudget,
-        realisasiProduksi: rep.produksi.weeklyRealisasi,
+        realisasiProduksi: weeklyRealisasi,
         mtdBudgetProduksi: mtdBudget,
-        mtdRealisasiProduksi: rep.produksi.rawRealisasi,
+        mtdRealisasiProduksi: mtdRealisasi,
         ytdBudgetProduksi: rep.produksi.ytdBudget,
         ytdRealisasiProduksi: rep.produksi.ytdRealisasi,
         status: 'Final',
@@ -186,9 +193,9 @@ async function main() {
     'BEBAN PENYUSUTAN DAN AMORTISASI - SITE',
   ];
   const mtdTargets = [
-    { site: 'Senyiur', month: 12, period: '04-10 Des 2026', label: '01-10 Des 2026', mLabel: 'Dec' },
+    { site: 'Senyiur', month: 12, period: '11-27 Des 2026', label: '01-27 Des 2026', mLabel: 'Dec' },
     { site: 'MuaraPahu', month: 11, period: '20-26 Nov 2026', label: '01-26 Nov 2026', mLabel: 'Nov' },
-    { site: 'MuaraPahu', month: 12, period: '04-10 Des 2026', label: '01-10 Des 2026', mLabel: 'Dec' },
+    { site: 'MuaraPahu', month: 12, period: '11-27 Des 2026', label: '01-27 Des 2026', mLabel: 'Dec' },
   ];
   for (const t of mtdTargets) {
     const rep = parseResult.reports.find(
@@ -196,10 +203,13 @@ async function main() {
     );
     if (!rep) continue;
     const budProd =
-      t.site === 'MuaraPahu' && t.month === 12 && rep.produksi.rawBudget === 0
-        ? MPH_DES10_MTD_BUDGET
+      t.site === 'MuaraPahu' && t.month === 12
+        ? MPH_DES27_MTD_BUDGET
         : rep.produksi.rawBudget;
-    const realProd = rep.produksi.rawRealisasi;
+    const realProd =
+      t.site === 'MuaraPahu' && t.month === 12
+        ? MPH_DES27_MTD_REAL
+        : rep.produksi.rawRealisasi;
     const achProd = budProd > 0 ? (realProd / budProd) * 100 : 0;
     const acctMap = new Map<string, { budget: number; realisasi: number }>();
     for (const it of rep.items) {
@@ -261,123 +271,123 @@ async function main() {
   }
 
   // ==========================================
-  // PART 2: UPDATE GL DATA
+  // PART 2: UPDATE GL DATA (11122026 & 28122026)
   // ==========================================
-  console.log('\n--- [2/2] Processing GL Data (GL Produksi Des 2026 (04122026).xls) ---');
-  if (!fs.existsSync(glPath)) {
-    throw new Error(`File GL tidak ditemukan di: ${glPath}`);
-  }
-
-  const glBuffer = fs.readFileSync(glPath);
-  const parsedGL = parseGLExcel(glBuffer, path.basename(glPath));
-
-  console.log(`GL File Parsed: "${parsedGL.fileName}"`);
-  console.log(`Period Name: "${parsedGL.periodName}", Year: ${parsedGL.year}, Month: ${parsedGL.month}`);
-  console.log(`Total Debet: Rp ${parsedGL.totalDebet.toLocaleString('id-ID')}`);
-  console.log(`Total Transactions: ${parsedGL.totalTransactions.toLocaleString('id-ID')}`);
-  console.log(`Total Expense Summaries: ${parsedGL.summaries.length}`);
-
-  // Transaction for GL save
-  const savedPeriod = await prisma.$transaction(
-    async (tx) => {
-      // Check if existing record exists for this year, month, and periodName
-      const existing = await tx.gLPeriod.findFirst({
-        where: {
-          year: parsedGL.year,
-          month: parsedGL.month,
-          periodName: parsedGL.periodName,
-        },
-      });
-
-      if (existing) {
-        console.log(`Found existing GL period ${existing.id} ("${existing.periodName}"), removing to replace with fresh upload...`);
-        await tx.gLPeriod.delete({ where: { id: existing.id } });
-      }
-
-      // 1. Create GLPeriod
-      const period = await tx.gLPeriod.create({
-        data: {
-          fileName: parsedGL.fileName,
-          periodName: parsedGL.periodName,
-          year: parsedGL.year,
-          month: parsedGL.month,
-          startDate: parsedGL.startDate ? new Date(parsedGL.startDate) : null,
-          endDate: parsedGL.endDate ? new Date(parsedGL.endDate) : null,
-          totalDebet: parsedGL.totalDebet,
-          totalTransactions: parsedGL.totalTransactions,
-        },
-      });
-
-      // 2. Batch insert summaries
-      if (parsedGL.summaries.length > 0) {
-        await tx.gLExpenseSummary.createMany({
-          data: parsedGL.summaries.map((s) => ({
-            periodId: period.id,
-            accountCode: s.accountCode,
-            accountName: s.accountName,
-            hofAmount: s.hofAmount,
-            mphAmount: s.mphAmount,
-            snyAmount: s.snyAmount,
-            grandTotal: s.grandTotal,
-          })),
-        });
-      }
-
-      // 3. Batch insert transactions in chunks of 1,500
-      const CHUNK_SIZE = 1500;
-      for (let i = 0; i < parsedGL.transactions.length; i += CHUNK_SIZE) {
-        const chunk = parsedGL.transactions.slice(i, i + CHUNK_SIZE);
-        await tx.gLTransaction.createMany({
-          data: chunk.map((t) => ({
-            periodId: period.id,
-            date: t.date,
-            regNo: t.regNo,
-            controlNo: t.controlNo,
-            accountCode: t.accountCode,
-            accountName: t.accountName,
-            accountGroup: t.accountGroup,
-            currency: t.currency,
-            costCenter: t.costCenter,
-            debet: t.debet,
-            credit: t.credit,
-            saldo: t.saldo,
-            projectArea: t.projectArea,
-            materialCode: t.materialCode,
-            specification: t.specification,
-            qty: t.qty,
-            supplierName: t.supplierName,
-            remark: t.remark,
-          })),
-        });
-        console.log(`  Inserted transactions ${i + 1} to ${Math.min(i + CHUNK_SIZE, parsedGL.transactions.length)}`);
-      }
-
-      return period;
-    },
-    {
-      maxWait: 20000,
-      timeout: 180000, // 3 minutes timeout for 6655 records
+  let lastSavedPeriodId = '';
+  for (const glFileName of glFiles) {
+    const glPath = path.join(rootDir, glFileName);
+    console.log(`\n--- [2/2] Processing GL Data (${glFileName}) ---`);
+    if (!fs.existsSync(glPath)) {
+      throw new Error(`File GL tidak ditemukan di: ${glPath}`);
     }
-  );
 
-  console.log(`\nGL Period successfully saved with ID: ${savedPeriod.id}`);
+    const glBuffer = fs.readFileSync(glPath);
+    const parsedGL = parseGLExcel(glBuffer, path.basename(glPath));
+
+    console.log(`GL File Parsed: "${parsedGL.fileName}"`);
+    console.log(`Period Name: "${parsedGL.periodName}", Year: ${parsedGL.year}, Month: ${parsedGL.month}`);
+    console.log(`Total Debet: Rp ${parsedGL.totalDebet.toLocaleString('id-ID')}`);
+    console.log(`Total Transactions: ${parsedGL.totalTransactions.toLocaleString('id-ID')}`);
+    console.log(`Total Expense Summaries: ${parsedGL.summaries.length}`);
+
+    const savedPeriod = await prisma.$transaction(
+      async (tx) => {
+        const existing = await tx.gLPeriod.findFirst({
+          where: {
+            year: parsedGL.year,
+            month: parsedGL.month,
+            periodName: parsedGL.periodName,
+          },
+        });
+
+        if (existing) {
+          console.log(`Found existing GL period ${existing.id} ("${existing.periodName}"), removing to replace with fresh upload...`);
+          await tx.gLPeriod.delete({ where: { id: existing.id } });
+        }
+
+        const period = await tx.gLPeriod.create({
+          data: {
+            fileName: parsedGL.fileName,
+            periodName: parsedGL.periodName,
+            year: parsedGL.year,
+            month: parsedGL.month,
+            startDate: parsedGL.startDate ? new Date(parsedGL.startDate) : null,
+            endDate: parsedGL.endDate ? new Date(parsedGL.endDate) : null,
+            totalDebet: parsedGL.totalDebet,
+            totalTransactions: parsedGL.totalTransactions,
+          },
+        });
+
+        if (parsedGL.summaries.length > 0) {
+          await tx.gLExpenseSummary.createMany({
+            data: parsedGL.summaries.map((s) => ({
+              periodId: period.id,
+              accountCode: s.accountCode,
+              accountName: s.accountName,
+              hofAmount: s.hofAmount,
+              mphAmount: s.mphAmount,
+              snyAmount: s.snyAmount,
+              grandTotal: s.grandTotal,
+            })),
+          });
+        }
+
+        const CHUNK_SIZE = 1500;
+        for (let i = 0; i < parsedGL.transactions.length; i += CHUNK_SIZE) {
+          const chunk = parsedGL.transactions.slice(i, i + CHUNK_SIZE);
+          await tx.gLTransaction.createMany({
+            data: chunk.map((t) => ({
+              periodId: period.id,
+              date: t.date,
+              regNo: t.regNo,
+              controlNo: t.controlNo,
+              accountCode: t.accountCode,
+              accountName: t.accountName,
+              accountGroup: t.accountGroup,
+              currency: t.currency,
+              costCenter: t.costCenter,
+              debet: t.debet,
+              credit: t.credit,
+              saldo: t.saldo,
+              projectArea: t.projectArea,
+              materialCode: t.materialCode,
+              specification: t.specification,
+              qty: t.qty,
+              supplierName: t.supplierName,
+              remark: t.remark,
+            })),
+          });
+          console.log(`  Inserted transactions ${i + 1} to ${Math.min(i + CHUNK_SIZE, parsedGL.transactions.length)}`);
+        }
+
+        return period;
+      },
+      {
+        maxWait: 20000,
+        timeout: 180000,
+      }
+    );
+
+    lastSavedPeriodId = savedPeriod.id;
+    console.log(`GL Period successfully saved with ID: ${savedPeriod.id}`);
+  }
 
   // ==========================================
   // VERIFICATION
   // ==========================================
   console.log('\n--- VERIFICATION ---');
   const w49Reports = await prisma.weeklyReport.findMany({
-    where: { weekNumber: { in: [48, 49] }, year: 2026 },
+    where: { weekNumber: { in: [48, 49, 50, 51] }, year: 2026 },
     orderBy: [{ jobSite: 'asc' }, { weekNumber: 'asc' }],
     include: { _count: { select: { items: true } } },
   });
-  console.log('Week 48 & 49 Reports in DB:');
+  console.log('Week 48..51 Reports in DB:');
   w49Reports.forEach((r) => {
     console.log(`  Site: ${r.jobSite}, Week: W${r.weekNumber}, Period: "${r.periodName}", Realisasi: ${r.realisasiProduksi.toLocaleString('id-ID')} Ton, Budget: ${r.budgetProduksi.toLocaleString('id-ID')} Ton, Items: ${r._count.items}`);
   });
 
   const latestGL = await prisma.gLPeriod.findUnique({
-    where: { id: savedPeriod.id },
+    where: { id: lastSavedPeriodId },
     include: {
       _count: { select: { transactions: true, summaries: true } },
     },
